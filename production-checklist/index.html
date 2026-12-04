@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Производствен чек-лист</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a controlled batch record, calm and exact
+   IDEA the A4 batch sheet clipped to a board at the mixing tank
+   PICTURE the sheet itself, full width, ready to fill or print
+   COLOUR white paper, black ink, one sober blue for headers and ticks
+   TYPE Inter 800 for headings + Inter for fields
+   LAYOUT one A4 page: header block, ingredient table, QC row, notes and legend, sign-off */
+:root{color-scheme:light dark;--bg:light-dark(#e9ebee,#15171a);--ink:#111;--rule:#222;--soft:#8a9099;--tint:#eef2f8;--blue:#1f4e9c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);font:13px/1.35 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.bar{max-width:210mm;margin:16px auto 10px;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:light-dark(#333,#cfd3d8);font-size:14px}
+.bar p{margin:0;flex:1 1 260px}
+.bar button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:6px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.bar button.ghost{background:transparent;color:light-dark(var(--blue),#9fbcf0);border-color:currentColor}
+.bar button:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+.wrap{overflow-x:auto;padding:0 16px 32px}
+.sheet{width:210mm;min-height:297mm;margin:0 auto;background:#fff;color:var(--ink);padding:9mm 11mm 8mm;box-shadow:0 1px 3px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:3.4mm}
+header.top{display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:end;border-bottom:2.2px solid var(--rule);padding-bottom:3mm}
+h1{font:800 25px/1.05 Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{margin:3px 0 0;color:#444;font-size:12.5px}
+.doc{border:1px solid var(--rule);border-collapse:collapse;font-size:11px}
+.doc td{border:1px solid var(--rule);padding:2px 6px;white-space:nowrap}
+.doc td:first-child{color:#555}
+.doc input{width:22mm}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);border-right:0;border-bottom:0}
+.f{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:3px 6px 2px;display:flex;flex-direction:column}
+.f span{font-size:10.5px;color:#555}
+.f.w2{grid-column:span 2}
+input,textarea{font:500 13px Inter,sans-serif;color:var(--ink);border:0;background:transparent;width:100%;padding:2px 0;outline:none}
+input:focus,textarea:focus{background:#fff8d6}
+.f input{height:20px}
+h2{font:800 13px Inter,sans-serif;margin:0 0 1.5mm;color:var(--blue)}
+table.ing{width:100%;border-collapse:collapse;table-layout:fixed}
+.ing th{background:var(--blue);color:#fff;font:600 10px/1.2 Inter,sans-serif;text-align:left;padding:5px 5px;border:1px solid var(--blue)}
+.ing td{border:1px solid var(--rule);height:8mm;padding:0 5px;vertical-align:middle}
+.ing tbody tr:nth-child(even) td{background:#f6f8fb}
+.ing .n{text-align:center;font-weight:600;color:#555}
+.ing .nm{font-weight:600;font-size:12.5px;white-space:nowrap;letter-spacing:-.01em}
+.ing .nm input{font-weight:600}
+.ing input.num{text-align:right;font-variant-numeric:tabular-nums}
+.ing select{font:500 12px Inter,sans-serif;border:0;background:transparent;color:var(--ink);width:100%;appearance:none;padding:0;text-align:center}
+.ck{width:7mm;height:7mm;margin:auto;display:grid;place-items:center;border:1.6px solid var(--rule);border-radius:2px;background:#fff;font:800 15px/1 Inter,sans-serif;cursor:pointer;padding:0;color:var(--ink)}
+.ck:focus-visible{outline:2px solid #f5b400;outline-offset:1px}
+.ck[data-s="ok"]{color:var(--blue)}.ck[data-s="no"]{color:#c0262d}.ck[data-s="dev"]{color:#b36b00}.ck[data-s="na"]{font-size:8px;letter-spacing:-.03em}
+.c{text-align:center}
+.qc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--rule);border-right:0;border-bottom:0}
+.qc .f span b{font-weight:600;color:#222}
+.low{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:5mm}
+.low>div{display:flex;flex-direction:column}
+.notes{border:1px solid var(--rule);flex:1;display:flex}
+.notes textarea{display:block;flex:1;min-height:30mm;resize:none;line-height:7.5mm;padding:0 6px;font-size:13px;background:repeating-linear-gradient(transparent 0 7.2mm,#b9c0ca 7.2mm 7.5mm)}
+.legend{border:1px solid var(--rule);padding:2.5mm 4mm;background:var(--tint);font-size:11.5px}
+.legend ul{list-style:none;margin:0;padding:0;display:grid;gap:1.6mm}
+.legend li{display:flex;gap:3mm;align-items:center}
+.legend .ck{margin:0;width:7mm;height:6mm;font-size:13px;cursor:default;flex:none}
+.legend .u{margin-top:2.2mm;padding-top:2mm;border-top:1px solid #b8c2d1;color:#333}
+.sign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5mm}
+.sg{border-top:1.6px solid var(--rule);padding-top:2px}
+.sg b{display:block;font:800 11.5px Inter,sans-serif;margin-bottom:1mm}
+.sg .ln{display:flex;gap:2mm;align-items:end;border-bottom:1px solid #9aa1aa;height:7mm;font-size:10.5px;color:#555}
+.sg .ln span{flex:none;padding-bottom:2px}
+.sg .ln input{font-size:12px}
+footer{margin-top:auto;display:flex;justify-content:space-between;gap:4mm;font-size:10px;color:#666;border-top:1px solid #bbb;padding-top:1.5mm}
+@page{size:A4 portrait;margin:0}
+@media print{
+ body{background:#fff}
+ .bar{display:none}
+ .wrap{padding:0;overflow:visible}
+ .sheet{box-shadow:none;margin:0;width:210mm;height:297mm;min-height:0;page-break-after:avoid}
+ input:focus,textarea:focus{background:transparent}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+ <p>Попълва се на екрана или се разпечатва празен. Квадратчето в колона „✓“ сменя състоянието при клик. За печат: Ctrl + P (Cmd + P), формат A4, без полета.</p>
+ <button type="button" class="ghost" id="clear">Изчисти</button>
+</div>
+<div class="wrap">
+<main class="sheet" id="sheet">
+ <header class="top">
+  <div>
+   <h1>Чек-лист за производство на партида</h1>
+   <p class="sub">Последователност на добавяне на суровините, количества и контрол</p>
+  </div>
+  <table class="doc">
+   <tr><td>Документ №</td><td><input id="docno" value="ЧЛ-ПР-01"></td></tr>
+   <tr><td>Версия</td><td><input id="docrev" value="01"></td></tr>
+   <tr><td>Страница</td><td>1 от 1</td></tr>
+  </table>
+ </header>
+
+ <section class="meta">
+  <label class="f w2"><span>Продукт</span><input id="m-prod"></label>
+  <label class="f"><span>Партида №</span><input id="m-lot"></label>
+  <label class="f"><span>Дата</span><input id="m-date" type="text" placeholder="дд.мм.гггг"></label>
+  <label class="f"><span>Смяна</span><input id="m-shift"></label>
+  <label class="f"><span>Линия / съд №</span><input id="m-line"></label>
+  <label class="f"><span>Количество партида</span><input id="m-plan"></label>
+  <label class="f"><span>Рецепта / версия</span><input id="m-rec"></label>
+  <label class="f"><span>Час начало</span><input id="m-start" placeholder="чч:мм"></label>
+  <label class="f"><span>Час край</span><input id="m-end" placeholder="чч:мм"></label>
+  <label class="f w2"><span>Оператор</span><input id="m-op"></label>
+ </section>
+
+ <section>
+  <h2>Суровини по реда на добавяне</h2>
+  <table class="ing">
+   <colgroup><col style="width:6mm"><col style="width:9mm"><col style="width:42mm"><col style="width:18mm"><col style="width:21mm"><col style="width:10mm"><col style="width:21mm"><col style="width:12mm"><col style="width:17mm"><col></colgroup>
+   <thead><tr><th class="c">№</th><th class="c">✓</th><th>Суровина</th><th>Планирано</th><th>Действително</th><th class="c">Ед.</th><th>Партида на суровина</th><th>Час</th><th>Подпис</th><th>Бележки</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table>
+ </section>
+
+ <section>
+  <h2>Контрол на готовия продукт</h2>
+  <div class="qc">
+   <label class="f"><span><b>pH</b> (норма ____ )</span><input id="q-ph"></label>
+   <label class="f"><span><b>°Brix</b> (норма ____ )</span><input id="q-brix"></label>
+   <label class="f"><span><b>Температура</b>, °C</span><input id="q-temp"></label>
+   <label class="f"><span><b>Вид / цвят</b></span><input id="q-look"></label>
+   <label class="f"><span><b>Вкус / аромат</b></span><input id="q-taste"></label>
+   <label class="f"><span><b>Резултат</b> (Да / Не)</span><input id="q-ok"></label>
+  </div>
+ </section>
+
+ <section class="low">
+  <div>
+   <h2>Коментари и отклонения</h2>
+   <div class="notes"><textarea id="notes" aria-label="Коментари и отклонения"></textarea></div>
+  </div>
+  <div>
+   <h2>Легенда</h2>
+   <div class="legend">
+    <ul>
+     <li><span class="ck" data-s="ok">✓</span> Добавено според рецептата</li>
+     <li><span class="ck" data-s="no">✗</span> Не е добавено</li>
+     <li><span class="ck" data-s="dev">!</span> Добавено с отклонение (опиши в бележки)</li>
+     <li><span class="ck" data-s="na">Н/П</span> Не се прилага за тази партида</li>
+    </ul>
+    <div class="u"><b>Единици:</b> kg · g · L · mL<br>Всяка корекция: зачеркни с една линия, впиши вярната стойност, подпис и дата.</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sign">
+  <div class="sg"><b>Изпълнил (оператор)</b><div class="ln"><span>Име</span><input id="s1n"></div><div class="ln"><span>Подпис / дата</span></div></div>
+  <div class="sg"><b>Проверил (ръководител смяна)</b><div class="ln"><span>Име</span><input id="s2n"></div><div class="ln"><span>Подпис / дата</span></div></div>
+  <div class="sg"><b>Одобрил (качество)</b><div class="ln"><span>Име</span><input id="s3n"></div><div class="ln"><span>Подпис / дата</span></div></div>
+ </section>
+
+ <footer><span>Документът се съхранява заедно с партидната документация.</span><span>Партида № ________</span></footer>
+</main>
+</div>
+
+<script>
+{
+const items=["Вода","Киселини","Ацерола","Емулсия 2","Стабил","Глицерин","Аскорбинова киселина","Концентрат","Аромати","Емулсия","",""];
+const units=["kg","g","L","mL"];
+const states=[["","" ],["ok","✓"],["no","✗"],["dev","!"],["na","Н/П"]];
+const KEY="prod-checklist-v1";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tb=document.getElementById("rows");
+tb.innerHTML=items.map((n,i)=>`<tr>
+<td class="n">${i+1}</td>
+<td><button type="button" class="ck" id="r${i}-ck" data-s="" aria-label="Статус ред ${i+1}"></button></td>
+<td class="nm">${n?esc(n):`<input id="r${i}-name" aria-label="Суровина ред ${i+1}">`}</td>
+<td><input class="num" id="r${i}-plan" inputmode="decimal" aria-label="Планирано"></td>
+<td><input class="num" id="r${i}-act" inputmode="decimal" aria-label="Действително"></td>
+<td><select id="r${i}-u" aria-label="Единица"><option value=""></option>${units.map(u=>`<option>${u}</option>`).join("")}</select></td>
+<td><input id="r${i}-lot" aria-label="Партида на суровина"></td>
+<td><input id="r${i}-time" aria-label="Час"></td>
+<td></td>
+<td><input id="r${i}-note" aria-label="Бележки"></td>
+</tr>`).join("");
+
+const setCk=(b,s)=>{const st=states.find(x=>x[0]===s)||states[0];b.dataset.s=st[0];b.textContent=st[1];};
+const save=()=>{try{const d={};document.querySelectorAll("#sheet input,#sheet textarea,#sheet select").forEach(e=>{d[e.id]=e.value});document.querySelectorAll("#rows .ck").forEach(b=>{d[b.id]=b.dataset.s});localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;for(const[k,v]of Object.entries(d)){const e=document.getElementById(k);if(!e)continue;if(e.classList.contains("ck"))setCk(e,v);else e.value=v}}catch(e){}};
+
+tb.addEventListener("click",e=>{const b=e.target.closest(".ck");if(!b)return;const i=states.findIndex(x=>x[0]===b.dataset.s);setCk(b,states[(i+1)%states.length][0]);save();});
+document.getElementById("sheet").addEventListener("input",save);
+document.getElementById("clear").addEventListener("click",()=>{document.querySelectorAll("#sheet input:not(#docno):not(#docrev),#sheet textarea").forEach(e=>e.value="");document.querySelectorAll("#sheet select").forEach(e=>e.value="");document.querySelectorAll("#rows .ck").forEach(b=>setCk(b,""));save();});
+load();
+}
+</script>
+</body>
+</html>
