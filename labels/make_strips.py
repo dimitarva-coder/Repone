@@ -94,3 +94,68 @@ for kind, word, lang in WORDS:
     c.setBleedBox((0, 0, pw2, ph2)); c.setTrimBox((BLEED, BLEED, BLEED + L, BLEED + H))
     strip(c, BLEED, BLEED, kind, word, b=BLEED)
     c.showPage(); c.save()
+
+# =====================================================================
+# Двупосочна лента („като игрална карта“): горният ред е изправен, долният –
+# завъртян на 180°. В спийдрейла се чете горният ред, а когато барманът обърне
+# бутилката с гърлото надолу, за да налее – долният ред се чете от клиента.
+# =====================================================================
+R_LOGO_W = 27 * mm
+R_WORD_PT = 8
+BASE = 0.18   # базова линия на буквите в логото (част от височината му, отдолу)
+
+def rev_row(c, cx, cy, t, word):
+    """Един ред: лого + вид, центриран в (cx, cy). Рисува се в текущата система (може да е завъртяна)."""
+    lh = R_LOGO_W / t["logo_ratio"]
+    ww = pdfmetrics.stringWidth(word, "Italic", R_WORD_PT)
+    gap = 1.8 * mm
+    gw = R_LOGO_W + gap + ww
+    x0 = cx - gw / 2; y0 = cy - lh / 2
+    c.drawImage(t["logo"], x0, y0, R_LOGO_W, lh, mask="auto")
+    c.setFillColor(INK); c.setFont("Italic", R_WORD_PT)
+    c.drawString(x0 + R_LOGO_W + gap, y0 + BASE * lh, word)
+
+def strip_rev(c, x, y, kind, word, n=N, b=0):
+    t = THEMES[kind]
+    L = n * M
+    c.saveState()
+    p = c.beginPath(); p.rect(x - b, y - b, L + 2 * b, H + 2 * b); c.clipPath(p, stroke=0, fill=0)
+    c.setFillColor(t["color"]); c.rect(x - b, y - b, L + 2 * b, H + 2 * b, stroke=0, fill=1)
+    eh = H + 2 * b; ew = eh * t["ratio"]
+    for i in range(n + 1):   # резенът е кръгъл – изглежда еднакво и обърнат
+        cx = x + i * M
+        c.drawImage(t["arc_left"], cx - ew, y - b, ew, eh, mask="auto")
+        c.drawImage(t["arc_right"], cx, y - b, ew, eh, mask="auto")
+    off = 3.75 * mm          # центровете на двата реда са на H/2 ± (H/2 - off)
+    for i in range(n):
+        mx = x + i * M + M / 2
+        rev_row(c, mx, y + H - off, t, word)                  # изправен ред
+        c.saveState(); c.translate(mx, y + off); c.rotate(180)
+        rev_row(c, 0, 0, t, word)                             # обърнат ред
+        c.restoreState()
+    c.setStrokeColor(INK); c.setLineWidth(0.5)
+    for i in range(1, n):
+        cx = x + i * M
+        c.line(cx, y, cx, y + 1.2 * mm); c.line(cx, y + H - 1.2 * mm, cx, y + H)
+    c.restoreState()
+
+pw, ph = landscape(A4)
+c = canvas.Canvas(os.path.join(HERE, "citronista_neck_strips_reversible_A4.pdf"), pagesize=(pw, ph))
+c.setTitle("Citronista neck label strips – reversible (reads upright and when pouring)")
+for kind, word, _ in WORDS:
+    mx = (pw - N * M) / 2
+    my = (ph - (ROWS * H + (ROWS - 1) * GY)) / 2
+    for r in range(ROWS):
+        strip_rev(c, mx, ph - my - (r + 1) * H - r * GY, kind, word)
+    c.showPage()
+c.save()
+
+for kind, word, lang in WORDS:
+    L = N * M
+    pw2, ph2 = L + 2 * BLEED, H + 2 * BLEED
+    c = canvas.Canvas(os.path.join(HERE, "print_shop",
+                      f"citronista_strip_reversible_{kind}_{lang}_{int(L/mm)}x15_bleed2mm.pdf"), pagesize=(pw2, ph2))
+    c.setTitle(f"Citronista {word} reversible neck label strip, bleed 2 mm")
+    c.setBleedBox((0, 0, pw2, ph2)); c.setTrimBox((BLEED, BLEED, BLEED + L, BLEED + H))
+    strip_rev(c, BLEED, BLEED, kind, word, b=BLEED)
+    c.showPage(); c.save()
