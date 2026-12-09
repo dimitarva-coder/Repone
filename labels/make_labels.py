@@ -40,16 +40,17 @@ for k, t in THEMES.items():
     logo = Image.open(A(f"logo_on_{k}.png"))
     t["logo"], t["logo_ratio"] = ImageReader(logo), logo.width / logo.height
 
-def label(c, x, y, kind, word):
+def label(c, x, y, kind, word, b=0):
+    """x, y = долен ляв ъгъл на линията на рязане; b = bleed (фон и резенчета излизат с b навън)."""
     t = THEMES[kind]
     col = HexColor(t["color"])
     c.saveState()
-    p = c.beginPath(); p.rect(x, y, W, H); c.clipPath(p, stroke=0, fill=0)
-    c.setFillColor(col); c.rect(x, y, W, H, stroke=0, fill=1)  # плътен цвят
-    # полутонови половинки резен в двата края
-    ew = H * t["ratio"]
-    c.drawImage(t["left"], x, y, ew, H, mask="auto")
-    c.drawImage(t["right"], x + W - ew, y, ew, H, mask="auto")
+    p = c.beginPath(); p.rect(x - b, y - b, W + 2 * b, H + 2 * b); c.clipPath(p, stroke=0, fill=0)
+    c.setFillColor(col); c.rect(x - b, y - b, W + 2 * b, H + 2 * b, stroke=0, fill=1)  # плътен цвят
+    # полутонови половинки резен в двата края (стигат до ръба на bleed-а)
+    eh = H + 2 * b; ew = eh * t["ratio"]
+    c.drawImage(t["left"], x - b, y - b, ew, eh, mask="auto")
+    c.drawImage(t["right"], x + W + b - ew, y - b, ew, eh, mask="auto")
     # лого – основният елемент
     lw = 38 * mm; lh = lw / t["logo_ratio"]
     c.drawImage(t["logo"], x + (W - lw) / 2, y + 5.6 * mm, lw, lh, mask="auto")
@@ -75,3 +76,18 @@ c.setTitle("Citronista lemon / lime neck labels 65x15 mm")
 page(c, {"lemon": "lemon", "lime": "lime"})
 page(c, {"lemon": "лимон", "lime": "лайм"})
 c.save()
+
+# --- Файлове за печатница: по един етикет на страница, 65x15 mm + 2 mm bleed ---
+BLEED = 2 * mm
+def print_file(kind, word, name):
+    pw, ph = W + 2 * BLEED, H + 2 * BLEED
+    c = canvas.Canvas(os.path.join(HERE, "print_shop", name), pagesize=(pw, ph))
+    c.setTitle(f"Citronista {word} neck label 65x15 mm, bleed 2 mm")
+    c.setBleedBox((0, 0, pw, ph))
+    c.setTrimBox((BLEED, BLEED, BLEED + W, BLEED + H))
+    label(c, BLEED, BLEED, kind, word, b=BLEED)
+    c.showPage(); c.save()
+
+os.makedirs(os.path.join(HERE, "print_shop"), exist_ok=True)
+print_file("lemon", "lemon", "citronista_neck_lemon_EN_65x15_bleed2mm.pdf")
+print_file("lime", "lime", "citronista_neck_lime_EN_65x15_bleed2mm.pdf")
