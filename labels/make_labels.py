@@ -15,6 +15,7 @@ pdfmetrics.registerFont(TTFont("Bold", "/usr/share/fonts/truetype/dejavu/DejaVuS
 W, H = 65 * mm, 15 * mm
 COLS, ROWS = 3, 15
 GX, GY = 2 * mm, 3 * mm  # отстояние между етикетите (за рязане)
+BRAND = "CITRONISTA"
 
 THEMES = {
     "lemon": dict(bg="#FFD60A", text="#3B2F00", stripe="#FFFFFF",
@@ -41,17 +42,26 @@ def label(c, x, y, kind, word):
     c.setFillColor(HexColor(t["stripe"]))
     c.rect(x, y + 1.2 * mm, W, 0.5 * mm, stroke=0, fill=1)
     c.rect(x, y + H - 1.7 * mm, W, 0.5 * mm, stroke=0, fill=1)
-    r = 4.6 * mm
-    slice_icon(c, x + 3 * mm + r, y + H / 2, r, t)
-    slice_icon(c, x + W - 3 * mm - r, y + H / 2, r, t)
-    # текст – максимален размер, който се побира между резенчетата
-    avail = W - 2 * (3 * mm + 2 * r) - 4 * mm
-    size = 22
-    while pdfmetrics.stringWidth(word, "Bold", size) > avail:
-        size -= 0.5
-    c.setFillColor(HexColor(t["text"])); c.setFont("Bold", size)
-    cap = size * 0.73
-    c.drawCentredString(x + W / 2, y + H / 2 - cap / 2, word)
+    r = 4.2 * mm
+    slice_icon(c, x + 2.5 * mm + r, y + H / 2, r, t)
+    slice_icon(c, x + W - 2.5 * mm - r, y + H / 2, r, t)
+    avail = W - 2 * (2.5 * mm + 2 * r) - 3 * mm
+    cx = x + W / 2
+    c.setFillColor(HexColor(t["text"]))
+    # марка – основният, най-голям надпис
+    size = 20
+    while pdfmetrics.stringWidth(BRAND, "Bold", size) > avail:
+        size -= 0.25
+    c.setFont("Bold", size)
+    c.drawCentredString(cx, y + 6.0 * mm, BRAND)
+    # вид – по-малък, разреден надпис отдолу
+    psize, cs = 7, 1.6
+    pw = pdfmetrics.stringWidth(word, "Bold", psize) + cs * (len(word) - 1)
+    c.saveState()
+    to = c.beginText(cx - pw / 2, y + 2.6 * mm)
+    to.setFont("Bold", psize); to.setCharSpace(cs); to.textOut(word)
+    c.drawText(to)
+    c.restoreState()
 
 def page(c, words):
     pw, ph = A4
