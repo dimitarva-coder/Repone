@@ -1,66 +1,64 @@
-"""Етикети за гърло на бутилка (спийдрейл): Лимон / Лайм.
+"""Етикети за гърло на бутилка (спийдрейл): Citronista лимон / лайм.
 Размер на етикет: 65 x 15 mm. Лист A4, 3 колони x 15 реда = 45 етикета на страница.
-Стр. 1: английски (LEMON / LIME), стр. 2: български (ЛИМОН / ЛАЙМ).
+Стр. 1: английски (lemon / lime), стр. 2: български (лимон / лайм).
+Логото и полутоновите резенчета са изрязани от Citronista_Logo_page.pdf (папка assets/).
 """
-import math
+import os
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.lib.colors import HexColor, white
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
+from PIL import Image, ImageOps
 
-pdfmetrics.registerFont(TTFont("Bold", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+A = lambda n: os.path.join(HERE, "assets", n)
+pdfmetrics.registerFont(TTFont("Italic", "/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf"))
 
 W, H = 65 * mm, 15 * mm
 COLS, ROWS = 3, 15
-GX, GY = 2 * mm, 3 * mm  # отстояние между етикетите (за рязане)
-BRAND = "CITRONISTA"
+GX, GY = 2 * mm, 3 * mm   # отстояние между етикетите (за рязане)
+INK = HexColor("#1E1E1C")  # цвят на текста в логото
 
+LOGO = Image.open(A("logo.png"))
 THEMES = {
-    "lemon": dict(bg="#FFD60A", text="#3B2F00", stripe="#FFFFFF",
-                  rind="#F2B705", pith="#FFF6C8", flesh="#FFE14D", seg="#FFF6C8"),
-    "lime":  dict(bg="#2E7D32", text="#FFFFFF", stripe="#C6F36B",
-                  rind="#1B5E20", pith="#E8F8C8", flesh="#8BC34A", seg="#E8F8C8"),
+    "lemon": dict(color="#FFDF5A", img=Image.open(A("lemon.png"))),  # дъгата гледа надясно
+    "lime":  dict(color="#C2EF03", img=Image.open(A("lime.png"))),   # дъгата гледа наляво
 }
-
-def slice_icon(c, cx, cy, r, t):
-    c.setStrokeColor(white); c.setLineWidth(0.6)
-    c.setFillColor(HexColor(t["rind"])); c.circle(cx, cy, r, stroke=1, fill=1)
-    c.setFillColor(HexColor(t["pith"])); c.circle(cx, cy, r * 0.86, stroke=0, fill=1)
-    c.setFillColor(HexColor(t["flesh"])); c.circle(cx, cy, r * 0.78, stroke=0, fill=1)
-    c.setStrokeColor(HexColor(t["seg"])); c.setLineWidth(0.9)
-    for i in range(8):
-        a = i * math.pi / 4
-        c.line(cx, cy, cx + r * 0.78 * math.cos(a), cy + r * 0.78 * math.sin(a))
-    c.setFillColor(HexColor(t["seg"])); c.circle(cx, cy, r * 0.12, stroke=0, fill=1)
+for k, t in THEMES.items():
+    img = t["img"]
+    # left = резенче за лявия край (дъгата навътре, т.е. надясно), right = огледално
+    if k == "lemon":
+        t["left"], t["right"] = img, ImageOps.mirror(img)
+    else:
+        t["left"], t["right"] = ImageOps.mirror(img), img
+    t["left"], t["right"] = ImageReader(t["left"]), ImageReader(t["right"])
+    t["ratio"] = img.width / img.height
+LOGO_R = ImageReader(LOGO)
+LOGO_RATIO = LOGO.width / LOGO.height
 
 def label(c, x, y, kind, word):
     t = THEMES[kind]
-    c.setFillColor(HexColor(t["bg"])); c.rect(x, y, W, H, stroke=0, fill=1)
-    # тънки ивици горе и долу
-    c.setFillColor(HexColor(t["stripe"]))
-    c.rect(x, y + 1.2 * mm, W, 0.5 * mm, stroke=0, fill=1)
-    c.rect(x, y + H - 1.7 * mm, W, 0.5 * mm, stroke=0, fill=1)
-    r = 4.2 * mm
-    slice_icon(c, x + 2.5 * mm + r, y + H / 2, r, t)
-    slice_icon(c, x + W - 2.5 * mm - r, y + H / 2, r, t)
-    avail = W - 2 * (2.5 * mm + 2 * r) - 3 * mm
-    cx = x + W / 2
-    c.setFillColor(HexColor(t["text"]))
-    # марка – основният, най-голям надпис
-    size = 20
-    while pdfmetrics.stringWidth(BRAND, "Bold", size) > avail:
-        size -= 0.25
-    c.setFont("Bold", size)
-    c.drawCentredString(cx, y + 6.0 * mm, BRAND)
-    # вид – по-малък, разреден надпис отдолу
-    psize, cs = 7, 1.6
-    pw = pdfmetrics.stringWidth(word, "Bold", psize) + cs * (len(word) - 1)
+    col = HexColor(t["color"])
     c.saveState()
-    to = c.beginText(cx - pw / 2, y + 2.6 * mm)
-    to.setFont("Bold", psize); to.setCharSpace(cs); to.textOut(word)
-    c.drawText(to)
+    p = c.beginPath(); p.rect(x, y, W, H); c.clipPath(p, stroke=0, fill=0)
+    c.setFillColor(white); c.rect(x, y, W, H, stroke=0, fill=1)
+    # полутонови половинки резен в двата края
+    ew = H * t["ratio"]
+    c.drawImage(t["left"], x, y, ew, H, mask="auto")
+    c.drawImage(t["right"], x + W - ew, y, ew, H, mask="auto")
+    # цветни ивици горе и долу – цветът се вижда отдалеч
+    c.setFillColor(col)
+    c.rect(x, y, W, 1.3 * mm, stroke=0, fill=1)
+    c.rect(x, y + H - 1.3 * mm, W, 1.3 * mm, stroke=0, fill=1)
+    # лого – основният елемент
+    lw = 37 * mm; lh = lw / LOGO_RATIO
+    c.drawImage(LOGO_R, x + (W - lw) / 2, y + 5.3 * mm, lw, lh, mask="auto")
+    # вид – курсив, като в слогана на марката
+    c.setFillColor(INK); c.setFont("Italic", 9)
+    c.drawCentredString(x + W / 2, y + 2.5 * mm, word)
     c.restoreState()
 
 def page(c, words):
@@ -75,8 +73,8 @@ def page(c, words):
             label(c, x, y, kind, words[kind])
     c.showPage()
 
-c = canvas.Canvas("/home/user/Repone/labels/lemon_lime_neck_labels.pdf", pagesize=A4)
-c.setTitle("Lemon / Lime neck labels 65x15 mm")
-page(c, {"lemon": "LEMON", "lime": "LIME"})
-page(c, {"lemon": "ЛИМОН", "lime": "ЛАЙМ"})
+c = canvas.Canvas(os.path.join(HERE, "lemon_lime_neck_labels.pdf"), pagesize=A4)
+c.setTitle("Citronista lemon / lime neck labels 65x15 mm")
+page(c, {"lemon": "lemon", "lime": "lime"})
+page(c, {"lemon": "лимон", "lime": "лайм"})
 c.save()
