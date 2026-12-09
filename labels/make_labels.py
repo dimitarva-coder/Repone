@@ -22,7 +22,6 @@ COLS, ROWS = 3, 15
 GX, GY = 2 * mm, 3 * mm   # отстояние между етикетите (за рязане)
 INK = HexColor("#1E1E1C")  # цвят на текста в логото
 
-LOGO = Image.open(A("logo.png"))
 THEMES = {
     "lemon": dict(color="#FFDF5A", img=Image.open(A("lemon.png"))),  # дъгата гледа надясно
     "lime":  dict(color="#C2EF03", img=Image.open(A("lime.png"))),   # дъгата гледа наляво
@@ -36,29 +35,27 @@ for k, t in THEMES.items():
         t["left"], t["right"] = ImageOps.mirror(img), img
     t["left"], t["right"] = ImageReader(t["left"]), ImageReader(t["right"])
     t["ratio"] = img.width / img.height
-LOGO_R = ImageReader(LOGO)
-LOGO_RATIO = LOGO.width / LOGO.height
+# логото с бяло „o“ (и тъмно листенце при лайма), за да се вижда върху плътния фон
+for k, t in THEMES.items():
+    logo = Image.open(A(f"logo_on_{k}.png"))
+    t["logo"], t["logo_ratio"] = ImageReader(logo), logo.width / logo.height
 
 def label(c, x, y, kind, word):
     t = THEMES[kind]
     col = HexColor(t["color"])
     c.saveState()
     p = c.beginPath(); p.rect(x, y, W, H); c.clipPath(p, stroke=0, fill=0)
-    c.setFillColor(white); c.rect(x, y, W, H, stroke=0, fill=1)
+    c.setFillColor(col); c.rect(x, y, W, H, stroke=0, fill=1)  # плътен цвят
     # полутонови половинки резен в двата края
     ew = H * t["ratio"]
     c.drawImage(t["left"], x, y, ew, H, mask="auto")
     c.drawImage(t["right"], x + W - ew, y, ew, H, mask="auto")
-    # цветни ивици горе и долу – цветът се вижда отдалеч
-    c.setFillColor(col)
-    c.rect(x, y, W, 1.3 * mm, stroke=0, fill=1)
-    c.rect(x, y + H - 1.3 * mm, W, 1.3 * mm, stroke=0, fill=1)
     # лого – основният елемент
-    lw = 37 * mm; lh = lw / LOGO_RATIO
-    c.drawImage(LOGO_R, x + (W - lw) / 2, y + 5.3 * mm, lw, lh, mask="auto")
+    lw = 38 * mm; lh = lw / t["logo_ratio"]
+    c.drawImage(t["logo"], x + (W - lw) / 2, y + 5.6 * mm, lw, lh, mask="auto")
     # вид – курсив, като в слогана на марката
     c.setFillColor(INK); c.setFont("Italic", 9)
-    c.drawCentredString(x + W / 2, y + 2.5 * mm, word)
+    c.drawCentredString(x + W / 2, y + 2.3 * mm, word)
     c.restoreState()
 
 def page(c, words):
