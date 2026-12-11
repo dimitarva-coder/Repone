@@ -11,9 +11,10 @@ const good = {
   city: 'София', place: 'Еконт Лозенец', note: '', invoice: false, terms: true
 };
 
-test('price comes from the catalog, with free delivery from the threshold', () => {
-  assert.deepStrictEqual(quote(catalog, { box: 'monthly', size: 'M', delivery: 'office' }), { sub: 34, ship: 3.5, total: 37.5 });
-  assert.deepStrictEqual(quote(catalog, { box: 'monthly', size: 'L', delivery: 'address' }), { sub: 49, ship: 0, total: 49 });
+test('price from the catalog: office delivery free, door delivery a visible extra', () => {
+  assert.deepStrictEqual(quote(catalog, { box: 'monthly', size: 'M', delivery: 'office' }), { sub: 38, ship: 0, total: 38 });
+  assert.deepStrictEqual(quote(catalog, { box: 'gift', size: 'L', delivery: 'address' }), { sub: 59, ship: 2, total: 61 });
+  assert.deepStrictEqual(quote({ ...catalog, freeDeliveryFrom: 50 }, { box: 'gift', size: 'L', delivery: 'address' }), { sub: 59, ship: 0, total: 59 });
   assert.strictEqual(quote(catalog, { box: 'monthly', size: 'XL', delivery: 'office' }), null);
 });
 
@@ -45,8 +46,8 @@ test('handler: charges the server price by card only, ignoring a tampered price'
   assert.strictEqual(JSON.parse(res.body).url, 'https://checkout.stripe.com/x');
   assert.deepStrictEqual(args.payment_method_types, ['card']);
   assert.strictEqual(args.mode, 'payment');
-  assert.strictEqual(args.line_items[0].price_data.unit_amount, 3400);
-  assert.strictEqual(args.line_items[1].price_data.unit_amount, 350);
+  assert.strictEqual(args.line_items[0].price_data.unit_amount, 3800);
+  assert.strictEqual(args.line_items.length, 1);
   assert.strictEqual(args.success_url, 'https://opashko.bg/uspeh.html?session_id={CHECKOUT_SESSION_ID}');
 });
 

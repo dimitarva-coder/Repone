@@ -11,7 +11,7 @@
     var size = cat.sizes[o.size], box = cat.boxes[o.box], del = cat.delivery[o.delivery];
     if (!size || !box || !del) return null;
     var sub = round2(size.price + box.add);
-    var ship = sub >= cat.freeDeliveryFrom ? 0 : del.price;
+    var ship = (cat.freeDeliveryFrom != null && sub >= cat.freeDeliveryFrom) ? 0 : del.price;
     return { sub: sub, ship: round2(ship), total: round2(sub + ship) };
   }
 

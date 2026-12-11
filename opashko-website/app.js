@@ -33,7 +33,7 @@
     $('sizes').innerHTML = sizes.map(([, s]) =>
       `<div><b>${esc(s.label)}</b><span>${esc(s.kg)} храна</span><span>от ${esc(eur(s.price))}</span></div>`).join('');
     $('delivery-chips').innerHTML = Object.entries(cat.delivery).map(([k, d], i) =>
-      `<label><input type="radio" name="delivery" id="del-${esc(k)}" value="${esc(k)}"${i === 0 ? ' checked' : ''}><span>${esc(d.label)} <small>${esc(eur(d.price))}</small></span></label>`).join('');
+      `<label><input type="radio" name="delivery" id="del-${esc(k)}" value="${esc(k)}"${i === 0 ? ' checked' : ''}><span>${esc(d.label)} <small>${d.price === 0 ? 'безплатно' : '+' + esc(eur(d.price))}</small></span></label>`).join('');
     const min = Math.min(...sizes.map(([, s]) => s.price));
     document.querySelectorAll('[data-price]').forEach((el) => {
       const key = el.dataset.price;
@@ -50,7 +50,7 @@
     $('sum-size').textContent = size ? `${size.label}, ${size.kg}` : '—';
     $('sum-food').textContent = O.LABEL.foodType[o.foodType] + (o.foodBrand.trim() ? `, ${o.foodBrand.trim()}` : '');
     if (q) {
-      $('sum-ship').textContent = q.ship === 0 ? 'безплатна' : eur(q.ship);
+      $('sum-ship').textContent = q.ship === 0 ? 'безплатна' : `до вратата +${eur(q.ship)}`;
       $('sum-total').textContent = eur(q.total);
       $('bar-total').textContent = eur(q.total);
       $('pay').textContent = `Плати ${eur(q.total)} с карта`;

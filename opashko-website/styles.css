@@ -59,6 +59,7 @@ h1{font-size:clamp(38px,5.4vw,66px)}
 .boxcard p{margin:0}
 .boxcard .price{margin-top:auto;font-size:18px}
 .boxcard .price b{font-size:30px;color:var(--teal);white-space:nowrap}
+.boxcard .price small{font-size:15px;font-weight:700}
 .boxcard .btn{align-self:flex-start}
 .tag{position:absolute;top:-12px;right:22px;background:var(--butter);color:var(--ink);font-weight:900;font-size:14px;padding:4px 12px;border-radius:999px}
 .sizes{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
