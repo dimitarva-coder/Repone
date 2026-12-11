@@ -1,0 +1,14 @@
+{
+  "name": "opashko-website",
+  "private": true,
+  "description": "Опашко: сайт за поръчка на кутии за кучета и котки с плащане с карта (Stripe)",
+  "scripts": {
+    "test": "node --test test/checkout.test.js"
+  },
+  "dependencies": {
+    "stripe": "23.3.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

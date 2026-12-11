@@ -1,0 +1,130 @@
+{
+  const O = window.OpashkoOrder;
+  const form = document.getElementById('order');
+  const $ = (id) => document.getElementById(id);
+  const eur = (n) => '€' + (Number.isInteger(n) ? n : n.toFixed(2)).toString().replace('.', ',');
+  let cat = null;
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function radio(name) {
+    const el = form.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : '';
+  }
+
+  function read() {
+    const v = (id) => $(id).value;
+    return {
+      box: radio('box'), size: radio('size'), pet: radio('pet'), petName: v('petName'), petAge: v('petAge'),
+      foodType: radio('foodType'), foodBrand: v('foodBrand'), flavour: v('flavour'), allergies: v('allergies'),
+      surprises: [...form.querySelectorAll('input[name="surprises"]:checked')].map((i) => i.value),
+      giftFrom: v('giftFrom'), giftMessage: v('giftMessage'),
+      name: v('name'), phone: v('phone'), email: v('email'), courier: radio('courier'), delivery: radio('delivery'),
+      city: v('city'), place: v('place'), note: v('note'),
+      invoice: $('invoice').checked, company: v('company'), eik: v('eik'), vat: v('vat'), mol: v('mol'), companyAddress: v('companyAddress'),
+      terms: $('terms').checked
+    };
+  }
+
+  function buildCatalogParts() {
+    const sizes = Object.entries(cat.sizes);
+    $('size-chips').innerHTML = sizes.map(([k, s], i) =>
+      `<label><input type="radio" name="size" id="size-${esc(k)}" value="${esc(k)}"${i === 1 ? ' checked' : ''}><span>${esc(s.label)} <small>${esc(s.kg)} · ${esc(eur(s.price))}</small></span></label>`).join('');
+    $('sizes').innerHTML = sizes.map(([, s]) =>
+      `<div><b>${esc(s.label)}</b><span>${esc(s.kg)} храна</span><span>от ${esc(eur(s.price))}</span></div>`).join('');
+    $('delivery-chips').innerHTML = Object.entries(cat.delivery).map(([k, d], i) =>
+      `<label><input type="radio" name="delivery" id="del-${esc(k)}" value="${esc(k)}"${i === 0 ? ' checked' : ''}><span>${esc(d.label)} <small>${esc(eur(d.price))}</small></span></label>`).join('');
+    const min = Math.min(...sizes.map(([, s]) => s.price));
+    document.querySelectorAll('[data-price]').forEach((el) => {
+      const key = el.dataset.price;
+      el.textContent = eur(key === 'min' ? min : min + cat.boxes[key].add);
+    });
+  }
+
+  function update() {
+    const o = read();
+    const q = O.quote(cat, o);
+    const box = cat.boxes[o.box], size = cat.sizes[o.size];
+    $('sum-pet').textContent = o.petName.trim() ? `${o.petName.trim()} (${O.LABEL.pet[o.pet]})` : (o.pet === 'cat' ? 'твоята котка' : 'твоето куче');
+    $('sum-box').textContent = box ? box.name : '—';
+    $('sum-size').textContent = size ? `${size.label}, ${size.kg}` : '—';
+    $('sum-food').textContent = O.LABEL.foodType[o.foodType] + (o.foodBrand.trim() ? `, ${o.foodBrand.trim()}` : '');
+    if (q) {
+      $('sum-ship').textContent = q.ship === 0 ? 'безплатна' : eur(q.ship);
+      $('sum-total').textContent = eur(q.total);
+      $('bar-total').textContent = eur(q.total);
+      $('pay').textContent = `Плати ${eur(q.total)} с карта`;
+    }
+    $('gift-fields').hidden = o.box !== 'gift';
+    $('invoice-fields').hidden = !o.invoice;
+    $('place-label').textContent = o.delivery === 'address' ? 'Адрес (улица, номер, етаж)' : `Офис или автомат на ${O.LABEL.courier[o.courier]}`;
+  }
+
+  function showErrors(errors) {
+    form.querySelectorAll('.invalid').forEach((el) => el.classList.remove('invalid'));
+    document.querySelectorAll('.err').forEach((el) => { el.textContent = ''; });
+    Object.entries(errors).forEach(([k, msg]) => {
+      const slot = document.querySelector(`.err[data-for="${k}"]`);
+      if (slot) slot.textContent = msg;
+      const input = $(k);
+      if (input && input.tagName !== 'DIV') input.classList.add('invalid');
+    });
+    const first = Object.keys(errors)[0];
+    const target = $(first) || document.querySelector(`.err[data-for="${first}"]`);
+    if (target) { target.scrollIntoView({ block: 'center' }); if (target.focus) target.focus({ preventScroll: true }); }
+  }
+
+  function message(text, bad) {
+    const m = $('form-msg');
+    m.textContent = text; m.hidden = !text; m.classList.toggle('bad', !!bad);
+  }
+
+  async function submit(ev) {
+    ev.preventDefault();
+    message('');
+    const data = read();
+    const v = O.validate(cat, data);
+    showErrors(v.errors);
+    if (!v.ok) return;
+    const btn = $('pay');
+    btn.disabled = true; btn.textContent = 'Отваряме плащането…';
+    try {
+      const res = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const type = res.headers.get('content-type') || '';
+      if (!type.includes('application/json')) throw new Error('preview');
+      const out = await res.json();
+      if (res.ok && out.url) { window.location.href = out.url; return; }
+      if (out.errors) showErrors(out.errors);
+      message(out.error || 'Нещо се обърка. Опитай отново.', true);
+    } catch (e) {
+      message(e.message === 'preview'
+        ? 'Това е преглед на сайта. Плащането с карта ще работи, когато сайтът е публикуван със Stripe ключ.'
+        : 'Няма връзка. Провери интернета и опитай отново.', e.message !== 'preview');
+    }
+    btn.disabled = false; update();
+  }
+
+  document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+    $('box-' + b.dataset.pick).checked = true; update();
+    document.getElementById('poruchka').scrollIntoView();
+  }));
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  $('terms').addEventListener('change', () => { const s = document.querySelector('.err[data-for="terms"]'); if (s) s.textContent = ''; });
+  form.addEventListener('submit', submit);
+
+  // Phone: show the total bar while filling the form, hide it once the label with the pay button is on screen.
+  const bar = document.querySelector('.paybar');
+  const seen = { form: false, label: false };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { seen[e.target === form ? 'form' : 'label'] = e.isIntersecting; });
+    bar.classList.toggle('show', seen.form && !seen.label);
+  });
+  io.observe(form);
+  io.observe(document.querySelector('.ship-label'));
+
+  fetch('catalog.json')
+    .then((r) => r.json())
+    .then((c) => { cat = c; buildCatalogParts(); update(); })
+    .catch(() => message('Цените не можаха да се заредят. Презареди страницата.', true));
+}
