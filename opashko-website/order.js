@@ -7,12 +7,52 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   var round2 = function (n) { return Math.round(n * 100) / 100; };
 
+  function findBrand(cat, id) {
+    var list = cat.brands || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  // 'choose' = we pick (classic price), 'other' = customer names a brand (premium price, to be safe)
+  function brandOk(cat, id, pet, type) {
+    if (id === 'choose' || id === 'other') return true;
+    var b = findBrand(cat, id);
+    return !!b && b.pets.indexOf(pet) >= 0 && b.types.indexOf(type) >= 0;
+  }
+  function brandTier(cat, id) {
+    if (id === 'other') return 'premium';
+    var b = findBrand(cat, id);
+    return b ? b.tier : 'classic';
+  }
+  function chosenBrands(o) {
+    var ids = [];
+    if (o.foodType === 'dry' || o.foodType === 'mix') ids.push(o.dryBrand);
+    if (o.foodType === 'wet' || o.foodType === 'mix') ids.push(o.wetBrand);
+    return ids;
+  }
+  // Premium food surcharge for the size: the highest tier among the chosen brands.
+  function foodAdd(cat, o) {
+    if (!cat.tiers) return 0;
+    var add = 0;
+    chosenBrands(o).forEach(function (id) {
+      var t = cat.tiers[brandTier(cat, id)];
+      if (t && t.add[o.size] > add) add = t.add[o.size];
+    });
+    return add;
+  }
+  function brandName(cat, id, other) {
+    if (id === 'choose') return 'по избор на Опашко';
+    if (id === 'other') return 'друга: ' + other;
+    var b = findBrand(cat, id);
+    return b ? b.name : '';
+  }
+
   function quote(cat, o) {
     var size = cat.sizes[o.size], box = cat.boxes[o.box], del = cat.delivery[o.delivery];
     if (!size || !box || !del) return null;
-    var sub = round2(size.price + box.add);
+    var food = foodAdd(cat, o);
+    var sub = round2(size.price + box.add + food);
     var ship = (cat.freeDeliveryFrom != null && sub >= cat.freeDeliveryFrom) ? 0 : del.price;
-    return { sub: sub, ship: round2(ship), total: round2(sub + ship) };
+    return { sub: sub, food: food, ship: round2(ship), total: round2(sub + ship) };
   }
 
   var str = function (v) { return typeof v === 'string' ? v.trim() : ''; };
@@ -33,7 +73,13 @@
     text('petName', 1, 40, 'Напиши името на любимеца.');
     pick('petAge', ['baby', 'adult', 'senior'], 'Избери възраст.');
     pick('foodType', ['dry', 'wet', 'mix'], 'Избери вид храна.');
-    text('foodBrand', 0, 80, 'Твърде дълго.');
+    var needDry = o.foodType === 'dry' || o.foodType === 'mix', needWet = o.foodType === 'wet' || o.foodType === 'mix';
+    o.dryBrand = needDry ? str(b.dryBrand) : '';
+    o.wetBrand = needWet ? str(b.wetBrand) : '';
+    if (needDry && !brandOk(cat, o.dryBrand, o.pet, 'dry')) e.dryBrand = 'Избери марка суха храна.';
+    if (needWet && !brandOk(cat, o.wetBrand, o.pet, 'wet')) e.wetBrand = 'Избери марка мокра храна.';
+    if (o.dryBrand === 'other' || o.wetBrand === 'other') text('foodBrand', 2, 80, 'Напиши коя марка.');
+    else text('foodBrand', 0, 80, 'Твърде дълго.');
     text('flavour', 0, 80, 'Твърде дълго.');
     text('allergies', 0, 200, 'До 200 знака.');
     var allowed = ['treats', 'toys', 'care'];
@@ -76,7 +122,7 @@
     var m = {
       box: cat.boxes[o.box].name, size: o.size + ' (' + cat.sizes[o.size].kg + ')',
       pet: LABEL.pet[o.pet], pet_name: o.petName, pet_age: LABEL.petAge[o.petAge],
-      food: LABEL.foodType[o.foodType], food_brand: o.foodBrand, flavour: o.flavour, allergies: o.allergies,
+      food: LABEL.foodType[o.foodType], dry_brand: brandName(cat, o.dryBrand, o.foodBrand), wet_brand: brandName(cat, o.wetBrand, o.foodBrand), premium_food: q.food ? q.food.toFixed(2) : '', flavour: o.flavour, allergies: o.allergies,
       surprises: o.surprises.map(function (s) { return LABEL.surprises[s]; }).join(', '),
       gift_from: o.giftFrom, gift_message: o.giftMessage,
       customer: o.name, phone: o.phone,
@@ -91,5 +137,5 @@
     return m;
   }
 
-  return { quote: quote, validate: validate, metadata: metadata, LABEL: LABEL };
+  return { quote: quote, validate: validate, metadata: metadata, brandName: brandName, brandOk: brandOk, LABEL: LABEL };
 });

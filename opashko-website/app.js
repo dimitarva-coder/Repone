@@ -16,7 +16,7 @@
     const v = (id) => $(id).value;
     return {
       box: radio('box'), size: radio('size'), pet: radio('pet'), petName: v('petName'), petAge: v('petAge'),
-      foodType: radio('foodType'), foodBrand: v('foodBrand'), flavour: v('flavour'), allergies: v('allergies'),
+      foodType: radio('foodType'), dryBrand: v('dryBrand'), wetBrand: v('wetBrand'), foodBrand: v('foodBrand'), flavour: v('flavour'), allergies: v('allergies'),
       surprises: [...form.querySelectorAll('input[name="surprises"]:checked')].map((i) => i.value),
       giftFrom: v('giftFrom'), giftMessage: v('giftMessage'),
       name: v('name'), phone: v('phone'), email: v('email'), courier: radio('courier'), delivery: radio('delivery'),
@@ -34,6 +34,8 @@
       `<div><b>${esc(s.label)}</b><span>${esc(s.kg)} храна</span><span>от ${esc(eur(s.price))}</span></div>`).join('');
     $('delivery-chips').innerHTML = Object.entries(cat.delivery).map(([k, d], i) =>
       `<label><input type="radio" name="delivery" id="del-${esc(k)}" value="${esc(k)}"${i === 0 ? ' checked' : ''}><span>${esc(d.label)} <small>${d.price === 0 ? 'безплатно' : '+' + esc(eur(d.price))}</small></span></label>`).join('');
+    $('brand-list').innerHTML = (cat.brands || []).map((b) =>
+      `<li class="${b.tier === 'premium' ? 'premium' : ''}">${esc(b.name)}<small>${esc(b.origin)}${b.tier === 'premium' ? ' · премиум' : ''}</small></li>`).join('');
     const min = Math.min(...sizes.map(([, s]) => s.price));
     document.querySelectorAll('[data-price]').forEach((el) => {
       const key = el.dataset.price;
@@ -41,14 +43,38 @@
     });
   }
 
+  // Brand menus depend on dog/cat; keep the current choice when it still fits.
+  let brandsFor = '';
+  function fillBrands(pet) {
+    if (brandsFor === pet) return;
+    brandsFor = pet;
+    for (const type of ['dry', 'wet']) {
+      const sel = $(type + 'Brand'), keep = sel.value;
+      const list = (cat.brands || []).filter((b) => b.pets.includes(pet) && b.types.includes(type));
+      const opt = (b) => {
+        const add = cat.tiers[b.tier].add;
+        return `<option value="${esc(b.id)}">${esc(b.name)}${add.M ? ' (премиум)' : ''}</option>`;
+      };
+      sel.innerHTML = `<option value="choose">Изберете вие (подбираме ние)</option>` + list.map(opt).join('') + `<option value="other">Друга марка…</option>`;
+      if ([...sel.options].some((op) => op.value === keep)) sel.value = keep;
+    }
+  }
+
   function update() {
+    fillBrands(radio('pet'));
     const o = read();
     const q = O.quote(cat, o);
     const box = cat.boxes[o.box], size = cat.sizes[o.size];
     $('sum-pet').textContent = o.petName.trim() ? `${o.petName.trim()} (${O.LABEL.pet[o.pet]})` : (o.pet === 'cat' ? 'твоята котка' : 'твоето куче');
     $('sum-box').textContent = box ? box.name : '—';
     $('sum-size').textContent = size ? `${size.label}, ${size.kg}` : '—';
-    $('sum-food').textContent = O.LABEL.foodType[o.foodType] + (o.foodBrand.trim() ? `, ${o.foodBrand.trim()}` : '');
+    const ft = o.foodType, showDry = ft !== 'wet', showWet = ft !== 'dry';
+    $('dry-wrap').hidden = !showDry; $('wet-wrap').hidden = !showWet;
+    $('other-wrap').hidden = !((showDry && o.dryBrand === 'other') || (showWet && o.wetBrand === 'other'));
+    const names = [showDry && O.brandName(cat, o.dryBrand, o.foodBrand.trim() || '…'), showWet && O.brandName(cat, o.wetBrand, o.foodBrand.trim() || '…')].filter(Boolean);
+    $('sum-food').textContent = `${O.LABEL.foodType[ft]}: ${[...new Set(names)].join(' + ')}` + (q && q.food ? ` (+${eur(q.food)})` : '');
+    const p = cat.tiers.premium.add;
+    $('brand-hint').textContent = `Премиум марките добавят ${eur(p.S)} / ${eur(p.M)} / ${eur(p.L)} за размер S / M / L. „Друга марка“ се смята като премиум.`;
     if (q) {
       $('sum-ship').textContent = q.ship === 0 ? 'безплатна' : `до вратата +${eur(q.ship)}`;
       $('sum-total').textContent = eur(q.total);

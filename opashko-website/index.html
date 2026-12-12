@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Опашко · кутии за кучета и котки</title>
-<meta name="claude:search" content="Сайт за поръчка на Опашко: месечни, приветствени и подаръчни кутии с храна и изненади за кучета и котки. Избираш кутия, размер и храна, попълваш доставка с Еконт или Спиди и плащаш с карта. Прилича на онлайн магазин с етикет за доставка, който показва сумата.">
+<meta name="claude:search" content="Сайт за поръчка на Опашко: месечни, приветствени и подаръчни кутии с храна и изненади за кучета и котки. Избираш кутия, размер и храна, попълваш доставка с Еконт или Спиди и плащаш с карта. Може да избереш марка суха и мокра храна. Прилича на онлайн магазин с етикет за доставка, който показва сумата.">
 <meta name="description" content="Кутии с храна по твой избор и изненади за кучета и котки. Доставка с Еконт или Спиди, плащане с карта.">
 <meta name="theme-color" content="#1D5C63">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -77,7 +77,7 @@
         <article class="boxcard">
           <span class="tag">най-често</span>
           <h3>Месечна кутия</h3>
-          <p>Храна по твой избор и 2–3 изненади. Поръчваш, когато ти потрябва — плащаш само тогава.</p>
+          <p>Суха, мокра или и двете — от марката, която избереш, плюс 2–3 изненади. Поръчваш, когато ти потрябва.</p>
           <p class="price">от <b data-price="monthly">€22</b> <small>с доставка</small></p>
           <button class="btn ghost" type="button" data-pick="monthly">Избери</button>
         </article>
@@ -95,6 +95,11 @@
         </article>
       </div>
       <div class="sizes" id="sizes"></div>
+      <div class="brands">
+        <h3>Храни, на които вярваме</h3>
+        <p>Работим с утвърдени европейски марки. Избираш марката при поръчката — или оставяш на нас.</p>
+        <ul id="brand-list"></ul>
+      </div>
     </div>
   </section>
 
@@ -136,9 +141,12 @@
             <label><input type="radio" name="foodType" id="food-mix" value="mix"><span>Суха + мокра</span></label>
           </div>
           <div class="grid2">
-            <label class="field">Марка (по желание)<input id="foodBrand" name="foodBrand" maxlength="80" placeholder="коя храна яде сега"></label>
-            <label class="field">Вкус (по желание)<input id="flavour" name="flavour" maxlength="80" placeholder="напр. сьомга, пиле"></label>
+            <label class="field" id="dry-wrap">Суха храна — марка<select id="dryBrand" name="dryBrand"></select><span class="err" data-for="dryBrand"></span></label>
+            <label class="field" id="wet-wrap">Мокра храна — марка<select id="wetBrand" name="wetBrand"></select><span class="err" data-for="wetBrand"></span></label>
           </div>
+          <label class="field" id="other-wrap" hidden>Коя друга марка?<input id="foodBrand" name="foodBrand" maxlength="80" placeholder="марката, която яде сега"><span class="err" data-for="foodBrand"></span></label>
+          <label class="field">Вкус (по желание)<input id="flavour" name="flavour" maxlength="80" placeholder="напр. сьомга, пиле, агнешко"></label>
+          <p class="hint" id="brand-hint"></p>
           <label class="field">Алергии или неща, които не яде<textarea id="allergies" name="allergies" maxlength="200" rows="2"></textarea><span class="err" data-for="allergies"></span></label>
         </fieldset>
 

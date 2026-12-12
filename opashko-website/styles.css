@@ -66,6 +66,14 @@ h1{font-size:clamp(38px,5.4vw,66px)}
 .sizes div{border:2px solid rgba(255,255,255,.35);border-radius:18px;padding:14px 18px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .sizes b{font-size:28px;color:var(--butter)}
 .sizes span{white-space:nowrap}
+.brands{margin-top:36px}
+.brands h3{color:#fff;font-size:24px}
+.brands p{margin:8px 0 16px}
+.brands ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.brands li{background:rgba(255,255,255,.1);border-radius:999px;padding:8px 16px;font-weight:800}
+.brands li small{font-weight:600;opacity:.8;margin-left:6px}
+.brands li.premium{background:var(--butter);color:var(--ink)}
+.field[hidden]{display:none}
 
 .order-band{background:var(--kraft2)}
 .order{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:36px;align-items:start}

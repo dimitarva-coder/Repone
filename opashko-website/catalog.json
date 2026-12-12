@@ -1,6 +1,6 @@
 {
   "currency": "eur",
-  "note": "Примерни цени. Доставката до офис или автомат е включена в цената на кутията. Сменете цените тук: сайтът и плащането четат само този файл.",
+  "note": "Примерни цени. Доставката до офис или автомат е включена в цената на кутията. Сменете цените тук: сайтът и плащането четат само този файл. Марки и надценки за премиум храна: \"brands\" и \"tiers\".",
   "boxes": {
     "monthly": {
       "name": "Месечна кутия",
@@ -51,5 +51,118 @@
     "S": 3,
     "M": 3.5,
     "L": 4.5
-  }
+  },
+  "tiers": {
+    "classic": {
+      "label": "Класика",
+      "add": {
+        "S": 0,
+        "M": 0,
+        "L": 0
+      }
+    },
+    "premium": {
+      "label": "Премиум",
+      "add": {
+        "S": 2,
+        "M": 4,
+        "L": 6
+      }
+    }
+  },
+  "brands": [
+    {
+      "id": "brit-care",
+      "name": "Brit Care",
+      "origin": "Чехия",
+      "tier": "classic",
+      "pets": [
+        "dog",
+        "cat"
+      ],
+      "types": [
+        "dry",
+        "wet"
+      ]
+    },
+    {
+      "id": "josera",
+      "name": "Josera",
+      "origin": "Германия",
+      "tier": "classic",
+      "pets": [
+        "dog",
+        "cat"
+      ],
+      "types": [
+        "dry"
+      ]
+    },
+    {
+      "id": "alleva",
+      "name": "Alleva Equilibrium",
+      "origin": "Италия",
+      "tier": "classic",
+      "pets": [
+        "dog",
+        "cat"
+      ],
+      "types": [
+        "dry"
+      ]
+    },
+    {
+      "id": "royal-canin",
+      "name": "Royal Canin",
+      "origin": "Франция",
+      "tier": "classic",
+      "pets": [
+        "dog",
+        "cat"
+      ],
+      "types": [
+        "dry",
+        "wet"
+      ]
+    },
+    {
+      "id": "carnilove",
+      "name": "Carnilove",
+      "origin": "Чехия",
+      "tier": "premium",
+      "pets": [
+        "dog",
+        "cat"
+      ],
+      "types": [
+        "dry",
+        "wet"
+      ]
+    },
+    {
+      "id": "animonda",
+      "name": "Animonda",
+      "origin": "Германия",
+      "tier": "premium",
+      "pets": [
+        "dog",
+        "cat"
+      ],
+      "types": [
+        "wet"
+      ]
+    },
+    {
+      "id": "applaws",
+      "name": "Applaws",
+      "origin": "Великобритания",
+      "tier": "premium",
+      "pets": [
+        "cat"
+      ],
+      "types": [
+        "wet"
+      ]
+    }
+  ]
 }

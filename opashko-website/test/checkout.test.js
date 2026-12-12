@@ -6,16 +6,33 @@ const { makeHandler } = require('../netlify/functions/create-checkout.js');
 
 const good = {
   box: 'monthly', size: 'M', pet: 'cat', petName: 'Луна', petAge: 'adult', foodType: 'dry',
-  foodBrand: 'Brit', flavour: 'сьомга', allergies: '', surprises: ['toys', 'hack'], giftFrom: '', giftMessage: '',
+  dryBrand: 'brit-care', foodBrand: '', flavour: 'сьомга', allergies: '', surprises: ['toys', 'hack'], giftFrom: '', giftMessage: '',
   name: 'Мария Иванова', phone: '+359 88 123 4567', email: 'maria@example.com', courier: 'econt', delivery: 'office',
   city: 'София', place: 'Еконт Лозенец', note: '', invoice: false, terms: true
 };
 
 test('price from the catalog: office delivery free, door delivery a visible extra', () => {
-  assert.deepStrictEqual(quote(catalog, { box: 'monthly', size: 'M', delivery: 'office' }), { sub: 38, ship: 0, total: 38 });
-  assert.deepStrictEqual(quote(catalog, { box: 'gift', size: 'L', delivery: 'address' }), { sub: 59, ship: 2, total: 61 });
-  assert.deepStrictEqual(quote({ ...catalog, freeDeliveryFrom: 50 }, { box: 'gift', size: 'L', delivery: 'address' }), { sub: 59, ship: 0, total: 59 });
+  assert.deepStrictEqual(quote(catalog, { box: 'monthly', size: 'M', delivery: 'office' }), { sub: 38, food: 0, ship: 0, total: 38 });
+  assert.deepStrictEqual(quote(catalog, { box: 'gift', size: 'L', delivery: 'address' }), { sub: 59, food: 0, ship: 2, total: 61 });
+  assert.deepStrictEqual(quote({ ...catalog, freeDeliveryFrom: 50 }, { box: 'gift', size: 'L', delivery: 'address' }), { sub: 59, food: 0, ship: 0, total: 59 });
   assert.strictEqual(quote(catalog, { box: 'monthly', size: 'XL', delivery: 'office' }), null);
+});
+
+test('premium brands add the tier surcharge for the size', () => {
+  const base = { box: 'monthly', size: 'M', delivery: 'office', pet: 'cat' };
+  assert.strictEqual(quote(catalog, { ...base, foodType: 'dry', dryBrand: 'josera' }).total, 38);
+  assert.strictEqual(quote(catalog, { ...base, foodType: 'mix', dryBrand: 'josera', wetBrand: 'applaws' }).total, 42);
+  assert.strictEqual(quote(catalog, { ...base, size: 'L', foodType: 'wet', wetBrand: 'other' }).total, 60);
+});
+
+test('brand must fit the pet and food type; other brand needs a name', () => {
+  assert.ok(validate(catalog, { ...good, pet: 'dog', foodType: 'wet', wetBrand: 'applaws' }).errors.wetBrand);
+  assert.ok(validate(catalog, { ...good, foodType: 'dry', dryBrand: 'animonda' }).errors.dryBrand);
+  assert.ok(validate(catalog, { ...good, dryBrand: 'other', foodBrand: '' }).errors.foodBrand);
+  assert.strictEqual(validate(catalog, { ...good, dryBrand: 'other', foodBrand: 'Acana' }).ok, true);
+  const v = validate(catalog, { ...good, foodType: 'mix', wetBrand: 'carnilove' });
+  const m = metadata(catalog, v.order, quote(catalog, v.order));
+  assert.strictEqual(m.dry_brand, 'Brit Care'); assert.strictEqual(m.wet_brand, 'Carnilove'); assert.strictEqual(m.premium_food, '4.00');
 });
 
 test('validation: good order passes and unknown surprises are dropped', () => {
