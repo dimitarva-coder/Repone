@@ -85,7 +85,7 @@
         "wet"
       ],
       "facts": {
-        "top": 2,
+        "top": 3,
         "example": "Grain-free Adult Salmon & Potato, суха за кучета",
         "protein": 26,
         "fat": 15,
@@ -109,7 +109,7 @@
         "dry"
       ],
       "facts": {
-        "top": 3,
+        "top": 4,
         "example": "Adult SensiPlus, суха за кучета",
         "protein": 24,
         "fat": 12,
@@ -148,6 +148,20 @@
       ]
     },
     {
+      "id": "pro-plan",
+      "name": "Purina Pro Plan",
+      "origin": "Nestlé Purina",
+      "tier": "classic",
+      "pets": [
+        "dog",
+        "cat"
+      ],
+      "types": [
+        "dry",
+        "wet"
+      ]
+    },
+    {
       "id": "carnilove",
       "name": "Carnilove",
       "origin": "Чехия",
@@ -173,6 +187,30 @@
       }
     },
     {
+      "id": "nutrika",
+      "name": "Nutrika",
+      "origin": "",
+      "tier": "premium",
+      "pets": [
+        "dog"
+      ],
+      "types": [
+        "dry"
+      ],
+      "facts": {
+        "top": 2,
+        "example": "Pork with Sweet Potato, студенопресована за кучета",
+        "protein": 25.6,
+        "fat": 16.6,
+        "semi": true,
+        "points": [
+          "70% прясно месо",
+          "без пшеница, царевица и соя",
+          "студенопресована: 16,6% вода, затова процентите изглеждат по-ниски"
+        ]
+      }
+    },
+    {
       "id": "animonda",
       "name": "Animonda",
       "origin": "Германия",
@@ -185,7 +223,7 @@
         "wet"
       ],
       "facts": {
-        "top": 4,
+        "top": 5,
         "example": "Carny Adult, мокра за котки",
         "protein": 10.5,
         "fat": 5,
@@ -209,7 +247,7 @@
         "wet"
       ],
       "facts": {
-        "top": 5,
+        "top": 6,
         "example": "Филе от риба тон в бульон, мокра за котки",
         "protein": 14,
         "fat": 1,

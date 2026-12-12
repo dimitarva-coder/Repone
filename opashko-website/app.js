@@ -44,12 +44,13 @@
     $('top5').innerHTML = top.map((b) => {
       const f = b.facts;
       return `<article class="fcard"><span class="rank">топ ${f.top}</span><h3>${esc(b.name)}</h3>
-        <p class="ex">${esc(b.origin)} · ${esc(f.example)}</p>
+        <p class="ex">${b.origin ? esc(b.origin) + ' · ' : ''}${esc(f.example)}</p>
         <div class="figs"><div><b>${esc(fmt(f.protein))}%</b><span>протеин</span></div><div><b>${esc(fmt(f.fat))}%</b><span>мазнини</span></div></div>
-        ${f.wet ? '<span class="wet">мокра храна</span>' : ''}
+        ${f.wet ? '<span class="wet">мокра храна</span>' : f.semi ? '<span class="wet">полувлажна храна</span>' : ''}
         <ul>${f.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></article>`;
     }).join('');
-    $('other-brands').textContent = (cat.brands || []).filter((b) => !b.facts).map((b) => b.name).join(' и ');
+    const others = (cat.brands || []).filter((b) => !b.facts).map((b) => b.name);
+    $('other-brands').textContent = others.length > 1 ? others.slice(0, -1).join(', ') + ' и ' + others[others.length - 1] : others.join('');
     const min = Math.min(...sizes.map(([, s]) => s.price));
     document.querySelectorAll('[data-price]').forEach((el) => {
       const key = el.dataset.price;
