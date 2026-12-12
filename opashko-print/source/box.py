@@ -11,6 +11,7 @@ import geom
 import logo
 
 TEAL = '#1D5C63'; APRICOT = '#F4895F'
+KRAFT = '#E2C39A'
 CUT = '#E4002B'; CREASE = '#0077C8'; PERF = '#00A651'; INFO = '#555555'
 LW = 0.35  # line width of technical lines
 
@@ -90,16 +91,16 @@ def lid(p, L, W, size, pet):
 
     lw = 0.6 * L
     if pet == 'dog':
-        g, h = logo.place((L - lw) / 2, 0.40 * W - lw * 0.103, lw, 'kraft2')
+        g, h = logo.place((L - lw) / 2, 0.40 * W - lw * logo.HALF_H, lw, 'kraft2')
         p.art.append(g)
-        p.art.append(T('Бау. Мяу. Уау!', fit('Бау. Мяу. Уау!', 0.4 * L, 0.05 * L), L / 2, 0.40 * W + lw * 0.103 + 0.07 * L, 'middle'))
+        p.art.append(T('Бау. Мяу. Уау!', fit('Бау. Мяу. Уау!', 0.4 * L, 0.05 * L), L / 2, 0.40 * W + lw * logo.HALF_H + 0.07 * L, 'middle'))
         s = max(0.045 * L, 16)
         for (cu, cv) in [(0.13, 0.26), (0.87, 0.26), (0.13, 0.62), (0.87, 0.62)]:
             p.art.append(paw_art(cu * L, cv * W, s, APRICOT))
             p.perf += [f'<path d="{d}"/>' for d in geom.paw_d(cu * L, cv * W, s)]
     else:
         cy = 0.5 * W if size == 'S' else 0.56 * W
-        g, h = logo.place((L - lw) / 2, cy - lw * 0.103, lw, 'kraft2')
+        g, h = logo.place((L - lw) / 2, cy - lw * logo.HALF_H, lw, 'kraft2')
         p.art.append(g)
         # pop-up ears near the back edge: perforated sides, creased base; tip points to the back so the
         # printed face looks forward once the ear stands up
@@ -117,7 +118,7 @@ def lid(p, L, W, size, pet):
                 p.art.append(f'<circle cx="{cu}" cy="{cv}" r="{r+4}" fill="none" stroke="{APRICOT}" stroke-width="3"/>')
                 p.perf.append(f'<path d="{geom.ellipse_d(cu, cv, r, r)}"/>')
         else:
-            p.art.append(T('Бау. Мяу. Уау!', fit('Бау. Мяу. Уау!', 0.4 * L, 0.05 * L), L / 2, cy + lw * 0.103 + 0.07 * L, 'middle'))
+            p.art.append(T('Бау. Мяу. Уау!', fit('Бау. Мяу. Уау!', 0.4 * L, 0.05 * L), L / 2, cy + lw * logo.HALF_H + 0.07 * L, 'middle'))
 
 
 def front(p, L, H, size, pet, kg):
@@ -224,7 +225,8 @@ def side_label(p, W, H, size, pet, kg):
         p.art.append(T(size, 34 * k, 0.12 * W, 0.62 * H, fill=APRICOT))
         p.art.append(T(kg, 9 * k, 0.12 * W + TW(size, 34 * k) + 6 * k, 0.45 * H, font='nunito900'))
         p.art.append(T('за кучета' if pet == 'dog' else 'за котки', 7 * k, 0.12 * W + TW(size, 34 * k) + 6 * k, 0.6 * H, font='nunito700'))
-        p.art.append(small_tail(0.76 * W, 0.78 * H, 0.5 * H, TEAL))
+        ws = min(0.32 * W, 0.6 * H * 220 / 182); sc = ws / 220; hs = 182 * sc
+        p.art.append(f'<g transform="translate({0.93 * W - ws + 8 * sc:.2f} {(H - hs) / 2:.2f}) scale({sc:.4f})">{logo.group("kraft2", word=False)}</g>')
 
 
 def bottom(p, L, W, size, pet, kg):
@@ -343,6 +345,7 @@ def kraft_preview(size, pet):
     S = SIZES[size]; L, W, H = S['L'], S['W'], S['H']; Tk = H - 10
     svg, dims = build(size, pet)
     k = '#E2C39A'
+    svg = svg.replace(logo.KO, k)  # knockout = bare kraft
     rects = [(0, -H - W - Tk + 2, L, Tk - 2), (0, -H - W, L, W), (0, -H, L, H), (0, 0, L, W), (0, W, L, H), (0, W + H, L, H - 2),
              (-2 * H + 2, 0, 2 * H - 2, W), (L, 0, 2 * H - 2, W)]
     bg = '<rect x="-5000" y="-5000" width="10000" height="10000" fill="#FFFFFF"/>' + ''.join(

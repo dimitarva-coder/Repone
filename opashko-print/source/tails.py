@@ -110,4 +110,4 @@ class Component extends DCLogic {{
 </body>
 </html>
 '''
-open(sys.argv[1],'w').write(html)
+if __name__ == '__main__': open(sys.argv[1],'w').write(html)

@@ -4,21 +4,23 @@ for d in ('01-logo', '02-tiksо-tape'.replace('о', 'o'), '03-kutii-boxes', 'pre
     os.makedirs(os.path.join(OUT, d), exist_ok=True)
 jobs = []  # (svg_path, pdf_path or None, png_path or None, width_mm, height_mm)
 
-def logo_file(name, mode, ink, bg, background):
-    x0, y0, x1, y1 = logo.BBOX; pad = 12
+def logo_file(name, mode, ink, bg, background, word=True):
+    x0, y0, x1, y1 = logo.BBOX if word else (-8, 0, 212, 182); pad = 12
     w = x1 - x0 + 2 * pad; h = y1 - y0 + 2 * pad
-    s = logo.standalone(mode, ink=ink, bg=bg, pad=pad, background=background)
+    s = logo.standalone(mode, ink=ink, bg=bg, pad=pad, background=background, word=word)
     mm = 200 / w  # 200 mm wide artwork
     s = s.replace('<svg ', f'<svg width="{w*mm:.1f}mm" height="{h*mm:.1f}mm" ', 1)
     p = os.path.join(OUT, '01-logo', name)
     open(p + '.svg', 'w').write(s)
     jobs.append((p + '.svg', p + '.pdf', p + '.png', w * mm, h * mm))
 
-logo_file('opashko-logo-color', 'color', '#1D5C63', '#FFF7EC', None)
+logo_file('opashko-logo-color', 'color', '#1D5C63', '#FFFFFF', None)
 logo_file('opashko-logo-color-on-cream', 'color', '#1D5C63', '#FFF7EC', '#FFF7EC')
-logo_file('opashko-logo-kraft-2-colors', 'kraft2', '#1D5C63', '#E2C39A', None)
-logo_file('opashko-logo-1-color-teal', 'mono', '#1D5C63', '#FFFFFF', None)
+logo_file('opashko-logo-kraft-2-colors', 'kraft2', '#1D5C63', logo.KO, None)
+logo_file('opashko-logo-1-color-teal', 'mono', '#1D5C63', logo.KO, None)
 logo_file('opashko-logo-reverse-on-teal', 'mono', '#FFF7EC', '#1D5C63', '#1D5C63')
+logo_file('opashko-symbol-color', 'color', '#1D5C63', '#FFFFFF', None, word=False)
+logo_file('opashko-symbol-1-color-teal', 'mono', '#1D5C63', logo.KO, None, word=False)
 
 p = os.path.join(OUT, '02-tikso-tape', 'opashko-tape-48mm-repeat-300mm')
 open(p + '.svg', 'w').write(tape.svg(1))
