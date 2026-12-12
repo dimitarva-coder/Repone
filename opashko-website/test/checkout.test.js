@@ -18,6 +18,17 @@ test('price from the catalog: office delivery free, door delivery a visible extr
   assert.strictEqual(quote(catalog, { box: 'monthly', size: 'XL', delivery: 'office' }), null);
 });
 
+test('teen age is for dogs only', () => {
+  assert.strictEqual(validate(catalog, { ...good, pet: 'dog', petAge: 'teen' }).ok, true);
+  assert.ok(validate(catalog, { ...good, pet: 'cat', petAge: 'teen' }).errors.petAge);
+});
+
+test('quick order (brand chosen by us) costs the classic price', () => {
+  const v = validate(catalog, { ...good, foodType: 'mix', dryBrand: 'choose', wetBrand: 'choose', surprises: [] });
+  assert.strictEqual(v.ok, true);
+  assert.strictEqual(quote(catalog, v.order).total, 38);
+});
+
 test('premium brands add the tier surcharge for the size', () => {
   const base = { box: 'monthly', size: 'M', delivery: 'office', pet: 'cat' };
   assert.strictEqual(quote(catalog, { ...base, foodType: 'dry', dryBrand: 'josera' }).total, 38);

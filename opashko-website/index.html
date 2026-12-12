@@ -17,6 +17,7 @@
     <a class="brand" href="#" aria-label="Опашко, начало"><img src="assets/logo-symbol.svg" alt="" width="52" height="43"><span>опашко</span></a>
     <nav aria-label="Основна навигация">
       <a href="#kutii">Кутиите</a>
+      <a href="#hrana">Храната</a>
       <a href="#kak">Как работи</a>
       <a href="#vaprosi">Въпроси</a>
       <a class="btn small" href="#poruchka">Поръчай</a>
@@ -31,13 +32,13 @@
         <h1>Храната, която избираш. Изненадите, които не очакват.</h1>
         <p class="lead">Кутия с любимата им храна и 2–3 подаръка. Доставката е включена — цената, която виждаш, е цената, която плащаш. Котешката кутия става къщичка, кучешката — кутия за играчки.</p>
         <div class="cta-row">
-          <a class="btn" href="#poruchka">Сглоби кутия</a>
+          <a class="btn" href="#poruchka">Поръчай за 1 минута</a>
           <span class="from">от <b data-price="min">€22</b> с доставка</span>
         </div>
         <ul class="trust">
           <li>Безплатна доставка до офис или автомат на Еконт и Спиди</li>
           <li>Плащане с карта при поръчка, без автоматични такси</li>
-          <li>Храна от марката, която вече обичат</li>
+          <li>Само проверени марки — виж <a href="#hrana">какво има в купичката</a></li>
         </ul>
       </div>
       <div class="hero-pic" aria-hidden="true">
@@ -95,21 +96,37 @@
         </article>
       </div>
       <div class="sizes" id="sizes"></div>
-      <div class="brands">
-        <h3>Храни, на които вярваме</h3>
-        <p>Работим с утвърдени европейски марки. Избираш марката при поръчката — или оставяш на нас.</p>
-        <ul id="brand-list"></ul>
+    </div>
+  </section>
+
+  <section id="hrana" class="band food-band">
+    <div class="wrap">
+      <div class="food-head">
+        <h2>Какво има в купичката</h2>
+        <p>Не просто кутия с храна. Слагаме само марки, чийто етикет бихме показали с гордост: месо или риба на първо място, без добавена захар, с ясни хранителни стойности.</p>
       </div>
+      <div class="rules">
+        <div><b>Месо на първо място</b><span>Животинският протеин е първата съставка в рецептата.</span></div>
+        <div><b>Според възрастта</b><span>Отделни рецепти за малки, тийнейджъри, пораснали и сеньори.</span></div>
+        <div><b>Без излишни добавки</b><span>Без добавена захар, оцветители и евтини пълнители.</span></div>
+        <div><b>Свежа партида</b><span>Проверяваме срока на всяка опаковка преди да я сложим.</span></div>
+      </div>
+      <div class="top5" id="top5"></div>
+      <p class="fine">Стойностите са от етикета на примерната рецепта и варират по вкус. Мократа храна е около 80% вода, затова процентите ѝ са по-ниски — не се сравнява директно със сухата. Работим и с <span id="other-brands"></span>.</p>
     </div>
   </section>
 
   <section id="poruchka" class="band order-band">
     <div class="wrap order">
-      <form id="order" novalidate>
-        <h2>Сглоби кутията</h2>
+      <form id="order" class="mode-quick" novalidate>
+        <h2>Поръчай кутия</h2>
+        <div class="modes" role="radiogroup" aria-label="Начин на поръчка">
+          <label><input type="radio" name="mode" id="mode-quick" value="quick" checked><span><b>Бърза поръчка</b><small>около 1 минута, марката избираме ние</small></span></label>
+          <label><input type="radio" name="mode" id="mode-full" value="full"><span><b>Сглоби сам</b><small>марка, вкус и изненади по твой избор</small></span></label>
+        </div>
 
         <fieldset>
-          <legend><span class="n">1</span> Кутия и размер</legend>
+          <legend><span class="n"></span> Кутия и размер</legend>
           <div class="chips" role="radiogroup" aria-label="Кутия">
             <label><input type="radio" name="box" id="box-monthly" value="monthly" checked><span>Месечна</span></label>
             <label><input type="radio" name="box" id="box-welcome" value="welcome"><span>Добре дошъл</span></label>
@@ -117,10 +134,14 @@
           </div>
           <div class="chips sizechips" role="radiogroup" aria-label="Размер" id="size-chips"></div>
           <p class="err" data-for="size"></p>
+          <div id="gift-fields" class="gift" hidden>
+            <label class="field">От кого е подаръкът<input id="giftFrom" name="giftFrom" maxlength="60"><span class="err" data-for="giftFrom"></span></label>
+            <label class="field">Послание за картичката (по желание)<textarea id="giftMessage" name="giftMessage" maxlength="240" rows="3"></textarea></label>
+          </div>
         </fieldset>
 
         <fieldset>
-          <legend><span class="n">2</span> Любимецът</legend>
+          <legend><span class="n"></span> Любимецът</legend>
           <div class="chips" role="radiogroup" aria-label="Вид">
             <label><input type="radio" name="pet" id="pet-dog" value="dog" checked><span>Куче</span></label>
             <label><input type="radio" name="pet" id="pet-cat" value="cat"><span>Котка</span></label>
@@ -128,44 +149,41 @@
           <div class="grid2">
             <label class="field">Име<input id="petName" name="petName" maxlength="40" autocomplete="off" placeholder="напр. Луна"><span class="err" data-for="petName"></span></label>
             <label class="field">Възраст
-              <select id="petAge" name="petAge"><option value="baby">Малко (до 1 г.)</option><option value="adult" selected>Възрастно</option><option value="senior">В напреднала възраст</option></select>
+              <select id="petAge" name="petAge"></select>
             </label>
           </div>
         </fieldset>
 
         <fieldset>
-          <legend><span class="n">3</span> Храна</legend>
+          <legend><span class="n"></span> Храна</legend>
           <div class="chips" role="radiogroup" aria-label="Вид храна">
             <label><input type="radio" name="foodType" id="food-dry" value="dry" checked><span>Суха</span></label>
             <label><input type="radio" name="foodType" id="food-wet" value="wet"><span>Мокра</span></label>
             <label><input type="radio" name="foodType" id="food-mix" value="mix"><span>Суха + мокра</span></label>
           </div>
-          <div class="grid2">
+          <p class="hint quick-only">Избираме марка от нашия топ 5 според възрастта и вида храна. Искаш конкретна? <a href="#" id="to-full">Сглоби сам</a>.</p>
+          <div class="grid2 adv">
             <label class="field" id="dry-wrap">Суха храна — марка<select id="dryBrand" name="dryBrand"></select><span class="err" data-for="dryBrand"></span></label>
             <label class="field" id="wet-wrap">Мокра храна — марка<select id="wetBrand" name="wetBrand"></select><span class="err" data-for="wetBrand"></span></label>
           </div>
-          <label class="field" id="other-wrap" hidden>Коя друга марка?<input id="foodBrand" name="foodBrand" maxlength="80" placeholder="марката, която яде сега"><span class="err" data-for="foodBrand"></span></label>
-          <label class="field">Вкус (по желание)<input id="flavour" name="flavour" maxlength="80" placeholder="напр. сьомга, пиле, агнешко"></label>
-          <p class="hint" id="brand-hint"></p>
-          <label class="field">Алергии или неща, които не яде<textarea id="allergies" name="allergies" maxlength="200" rows="2"></textarea><span class="err" data-for="allergies"></span></label>
+          <label class="field adv" id="other-wrap" hidden>Коя друга марка?<input id="foodBrand" name="foodBrand" maxlength="80" placeholder="марката, която яде сега"><span class="err" data-for="foodBrand"></span></label>
+          <label class="field adv">Вкус (по желание)<input id="flavour" name="flavour" maxlength="80" placeholder="напр. сьомга, пиле, агнешко"></label>
+          <p class="hint adv" id="brand-hint"></p>
+          <label class="field">Алергии (по желание)<input id="allergies" name="allergies" maxlength="200" placeholder="напр. пилешко"><span class="err" data-for="allergies"></span></label>
         </fieldset>
 
-        <fieldset>
-          <legend><span class="n">4</span> Изненадите</legend>
+        <fieldset class="adv">
+          <legend><span class="n"></span> Изненадите</legend>
           <p class="hint">Какво да има? Ако не отбележиш нищо, избираме ние.</p>
           <div class="chips">
             <label><input type="checkbox" name="surprises" id="s-treats" value="treats" checked><span>Лакомства</span></label>
             <label><input type="checkbox" name="surprises" id="s-toys" value="toys" checked><span>Играчки</span></label>
             <label><input type="checkbox" name="surprises" id="s-care" value="care"><span>Грижа и козметика</span></label>
           </div>
-          <div id="gift-fields" class="gift" hidden>
-            <label class="field">От кого е подаръкът<input id="giftFrom" name="giftFrom" maxlength="60"><span class="err" data-for="giftFrom"></span></label>
-            <label class="field">Послание за картичката<textarea id="giftMessage" name="giftMessage" maxlength="240" rows="3"></textarea></label>
-          </div>
         </fieldset>
 
         <fieldset>
-          <legend><span class="n">5</span> Доставка</legend>
+          <legend><span class="n"></span> Доставка</legend>
           <div class="grid2">
             <label class="field">Име и фамилия<input id="name" name="name" autocomplete="name"><span class="err" data-for="name"></span></label>
             <label class="field">Телефон за куриера<input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+359 88 …"><span class="err" data-for="phone"></span></label>
@@ -180,11 +198,11 @@
             <label class="field">Населено място<input id="city" name="city" autocomplete="address-level2"><span class="err" data-for="city"></span></label>
             <label class="field"><span id="place-label">Офис или автомат</span><input id="place" name="place"><span class="err" data-for="place"></span></label>
           </div>
-          <label class="field">Бележка за куриера (по желание)<input id="note" name="note" maxlength="200"></label>
+          <label class="field adv">Бележка за куриера (по желание)<input id="note" name="note" maxlength="200"></label>
         </fieldset>
 
         <fieldset>
-          <legend><span class="n">6</span> Фактура</legend>
+          <legend><span class="n"></span> Фактура</legend>
           <label class="check"><input type="checkbox" id="invoice" name="invoice"> Искам фактура на фирма</label>
           <div id="invoice-fields" hidden>
             <div class="grid2">

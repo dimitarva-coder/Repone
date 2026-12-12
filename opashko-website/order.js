@@ -71,7 +71,7 @@
     pick('size', Object.keys(cat.sizes), 'Избери размер.');
     pick('pet', ['dog', 'cat'], 'Куче или котка?');
     text('petName', 1, 40, 'Напиши името на любимеца.');
-    pick('petAge', ['baby', 'adult', 'senior'], 'Избери възраст.');
+    pick('petAge', o.pet === 'dog' ? ['baby', 'teen', 'adult', 'senior'] : ['baby', 'adult', 'senior'], 'Избери възраст.');
     pick('foodType', ['dry', 'wet', 'mix'], 'Избери вид храна.');
     var needDry = o.foodType === 'dry' || o.foodType === 'mix', needWet = o.foodType === 'wet' || o.foodType === 'mix';
     o.dryBrand = needDry ? str(b.dryBrand) : '';
@@ -111,7 +111,11 @@
 
   var LABEL = {
     pet: { dog: 'куче', cat: 'котка' },
-    petAge: { baby: 'малко (до 1 г.)', adult: 'възрастно', senior: 'в напреднала възраст' },
+    petAge: { baby: 'до 1 г.', teen: 'тийнейджър (1–3 г.)', adult: 'пораснало', senior: 'сеньор (7+ г.)' },
+    ages: {
+      dog: [['baby', 'Кученце (до 1 г.)'], ['teen', 'Тийнейджър (1–3 г.)'], ['adult', 'Пораснало (3–7 г.)'], ['senior', 'Сеньор (7+ г.)']],
+      cat: [['baby', 'Коте (до 1 г.)'], ['adult', 'Пораснало (1–7 г.)'], ['senior', 'Сеньор (7+ г.)']]
+    },
     foodType: { dry: 'суха', wet: 'мокра', mix: 'суха + мокра' },
     surprises: { treats: 'лакомства', toys: 'играчки', care: 'грижа и козметика' },
     courier: { econt: 'Еконт', speedy: 'Спиди' }
