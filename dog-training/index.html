@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dog training daily plan</title>
-<meta name="claude:search" content="A daily 20 to 30 minute training plan for a young, distractible dog: foundation cues, loose-leash walking to stop pulling, simple tricks and a four-week progression. Each exercise has a small animated illustration, step-by-step instructions and common mistakes. Includes a session timer that walks through each training block and a weekly tracker. Like a puppy school handout or obedience training guide.">
+<title>План за обучение на куче</title>
+<meta name="claude:search" content="Ежедневен план от 20 до 30 минути за обучение на младо, разсеяно куче, на български: основни команди, ходене на свободна каишка без дърпане, прости трикове и прогресия за четири седмици. Всяко упражнение има малка анимирана илюстрация, стъпки и чести грешки. Включва таймер за тренировката и седмичен отчет. Като наръчник от школа за кучета или ръководство за послушание.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0f1d27);--sky:light-dark(#cfe6f5,#15303f);--ink:light-dark(#10202c,#eef4f7);--mute:light-dark(#4a5d6b,#a9bcc8);
@@ -16,13 +16,13 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0 0 .4em;font-weight:600}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:22px}
+h1,h2,h3{font-family:Rubik,Nunito,sans-serif;line-height:1.08;margin:0 0 .4em;font-weight:600}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:clamp(28px,3.8vw,40px)}h3{font-size:22px}
 p{margin:0 0 .8em;max-width:68ch}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
 .sky{background:var(--sky)}
-svg text{font-family:Fredoka,Nunito,sans-serif}
+svg text{font-family:Rubik,Nunito,sans-serif}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,48px);align-items:center}
 .hero svg{width:100%;height:auto;display:block}
 .lead{font-size:18px;color:var(--ink)}
@@ -35,11 +35,10 @@ nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(
 nav a{color:var(--ink);text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px;font-size:15px}
 nav a:hover,nav a:focus-visible{background:var(--sky)}
 .sub{color:var(--mute);font-size:16px}
-/* timer */
 .tool{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:20px}
 .now{background:var(--ink);color:var(--bg);border-radius:24px;padding:24px}
 .now h3{font-size:28px;margin-bottom:6px}
-.clock{font:700 clamp(56px,9vw,88px)/1 Fredoka,sans-serif;letter-spacing:1px;margin:10px 0}
+.clock{font:700 clamp(56px,9vw,88px)/1 Rubik,sans-serif;letter-spacing:1px;margin:10px 0}
 .now p{color:inherit;opacity:.85;font-size:16px;min-height:3.2em}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 button{font:700 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
@@ -56,7 +55,6 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .week{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .week button{min-width:52px;padding:0 10px;border-color:var(--line);font-size:15px}
 .week button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-/* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;margin-top:22px}
 .card{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
 .sky .card{border-color:transparent}
@@ -71,7 +69,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .card .ok{background:light-dark(#eef8d2,#2c3a1c)}.card .no{background:light-dark(#fde6e0,#3d2320)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:24px}
 .rows{display:grid;gap:10px;margin-top:10px}
-.row{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px;font-weight:700}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;font-size:15px;font-weight:700}
 .row .bb{height:28px;border-radius:8px;background:var(--acc);display:flex;align-items:center;padding:0 10px;color:#fff;white-space:nowrap;font-size:14px}
 .row .bb.y{background:var(--ball);color:#10202c}
 .steps{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
@@ -80,18 +78,17 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .steps h3{font-size:20px}.steps p{font-size:15.5px;margin:0}
 .walkplan{counter-reset:w;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
 .walkplan li{counter-increment:w;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;font-size:16px}
-.walkplan li::before{content:counter(w);width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 20px Fredoka,sans-serif}
+.walkplan li::before{content:counter(w);width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 20px Rubik,sans-serif}
 .fix{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
 .fix div{border-left:5px solid var(--acc);padding:4px 0 4px 16px}
 .fix h3{font-size:19px;margin-bottom:4px}.fix p{font-size:16px;margin:0}
 .gear{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:14px}
 .gear div{background:var(--card);border-radius:16px;padding:14px 16px;font-size:15.5px}
-.gear b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
+.gear b{display:block;font-family:Rubik,sans-serif;font-weight:600;font-size:18px}
 .gear .bad b{color:var(--acc)}
 footer{background:var(--ink);color:var(--bg)}
 footer p{opacity:.9}
 @media(max-width:860px){.hero,.tool,.two{grid-template-columns:minmax(0,1fr)}}
-/* animation */
 .lg,.pg{transform-box:fill-box;transform-origin:50% 0}
 .walk .l1,.walk .l3,.walk .pg1{animation:sw .6s ease-in-out infinite alternate}
 .walk .l2,.walk .l4,.walk .pg2{animation:sw .6s ease-in-out infinite alternate-reverse}
@@ -115,7 +112,6 @@ footer p{opacity:.9}
 .pSt{animation:pSt 5s infinite}@keyframes pSt{0%,15%{transform:translate(150px,140px) scale(-1,1)}35%,58%{transform:translate(212px,140px) scale(-1,1)}78%,100%{transform:translate(150px,140px) scale(-1,1)}}
 .ysB{animation:ysB 5s infinite!important}@keyframes ysB{0%,80%{opacity:0}84%,97%{opacity:1}100%{opacity:0}}
 .dCome{animation:dCome 4s infinite}@keyframes dCome{0%{transform:translate(10px,140px);opacity:0}6%{opacity:1}55%{transform:translate(132px,140px)}94%{transform:translate(132px,140px);opacity:1}100%{transform:translate(132px,140px);opacity:0}}
-.dCome .lg{animation-play-state:running}
 .dLeave{animation:dLeave 4s infinite}@keyframes dLeave{0%,40%{transform:translate(0,0)}10%,30%{transform:translate(5px,0)}20%{transform:translate(1px,0)}48%,88%{transform:translate(-12px,0)}100%{transform:translate(0,0)}}
 .leaveH{animation:leaveH 4s infinite}@keyframes leaveH{0%,40%{transform:rotate(6deg)}48%,88%{transform:rotate(-18deg)}100%{transform:rotate(6deg)}}
 .dTouch{animation:dTouch 4s infinite}@keyframes dTouch{0%,22%{transform:translate(0,0)}38%,84%{transform:translate(26px,0)}100%{transform:translate(0,0)}}
@@ -125,7 +121,6 @@ footer p{opacity:.9}
 .paw{transform-box:fill-box;transform-origin:50% 0;animation:paw 4s infinite}@keyframes paw{0%,22%{transform:rotate(0)}40%,80%{transform:rotate(-68deg)}92%,100%{transform:rotate(0)}}
 .bw{transform-box:fill-box;transform-origin:22% 100%;animation:bw 4s infinite}@keyframes bw{0%,18%{transform:rotate(0)}40%,84%{transform:rotate(14deg)}96%,100%{transform:rotate(0)}}
 .drop{animation:drop 4s infinite}@keyframes drop{0%,30%{transform:translate(176px,40px);opacity:0}34%{opacity:1}55%,80%{transform:translate(152px,128px);opacity:1}86%,100%{transform:translate(152px,128px);opacity:0}}
-/* leash scene */
 .s6 .dg{animation:dg 6s infinite}@keyframes dg{0%,32%{transform:translate(0,0)}46%,100%{transform:translate(-42px,0)}}
 .s6 .t1{animation:t1 6s infinite}@keyframes t1{0%,36%{opacity:1}40%,100%{opacity:0}}
 .s6 .t2{animation:t2 6s infinite}@keyframes t2{0%,40%{opacity:0}46%,100%{opacity:1}}
@@ -142,40 +137,40 @@ footer p{opacity:.9}
 <header class="band sky">
   <div class="in hero">
     <div>
-      <h1>Calm walks start at home: a 30-minute daily plan for a teenage dog</h1>
-      <p class="lead">He isn't stupid. At one year old he's a teenager: short focus, huge curiosity and selective hearing. And pulling <em>works</em> for him: every time he leans and you follow, he gets where he wants to go.</p>
-      <p class="lead">The fix is short daily sessions, good pay for good choices, and one rule on the leash that never changes.</p>
+      <h1>Спокойните разходки започват у дома: 30-минутен план за куче тийнейджър</h1>
+      <p class="lead">Той не е глупав. На една година е тийнейджър: кратко внимание, огромно любопитство и избирателен слух. А дърпането <em>работи</em> за него: всеки път, когато дръпне и ти го последваш, той стига там, където иска.</p>
+      <p class="lead">Решението: кратки ежедневни тренировки, добра награда за правилния избор и едно правило за каишката, което никога не се променя.</p>
       <ul class="rules">
-        <li><b>Short and often:</b> 3–5 minute blocks</li>
-        <li><b>Pay well:</b> tiny, tasty treats</li>
-        <li><b>Tight leash</b> = we stop</li>
+        <li><b>Кратко и често:</b> блокове по 3–5 минути</li>
+        <li><b>Плащай добре:</b> малки, вкусни лакомства</li>
+        <li><b>Опъната каишка</b> = спираме</li>
       </ul>
     </div>
-    <svg id="hero" viewBox="0 0 600 340" role="img" aria-label="A person walking a dog on a loose, J-shaped leash along a park path"></svg>
+    <svg id="hero" viewBox="0 0 600 340" role="img" aria-label="Човек разхожда куче на свободна каишка във формата на J по алея в парка"></svg>
   </div>
 </header>
 
-<nav aria-label="Sections"><div class="scroll">
-  <a href="#session">Daily session</a><a href="#before">Before you start</a><a href="#basics">Basics</a><a href="#pulling">Stop the pulling</a><a href="#tricks">Tricks</a><a href="#plan">4-week plan</a><a href="#help">When he won't listen</a>
+<nav aria-label="Раздели"><div class="scroll">
+  <a href="#session">Тренировка</a><a href="#before">Преди да започнеш</a><a href="#basics">Основи</a><a href="#pulling">Без дърпане</a><a href="#tricks">Трикове</a><a href="#plan">План за 4 седмици</a><a href="#help">Когато не слуша</a>
 </div></nav>
 
 <section class="band" id="session">
   <div class="in">
-    <h2>Your daily session, block by block</h2>
-    <p class="sub">Pick 20 or 30 minutes, press start, and follow the blocks. Two or three 10-minute sessions spread through the day work even better than one long one. Stop early if he's fried; always end on something he gets right.</p>
+    <h2>Ежедневната тренировка, блок по блок</h2>
+    <p class="sub">Избери 20 или 30 минути, натисни „Старт“ и следвай блоковете. Две-три тренировки по 10 минути през деня работят дори по-добре от една дълга. Спри по-рано, ако е изморен; винаги завършвай с нещо, което му се получава.</p>
     <div class="tool">
       <div class="now">
-        <div class="seg" role="group" aria-label="Session length">
-          <button id="p20" aria-pressed="false">20 min</button><button id="p30" aria-pressed="true">30 min</button>
+        <div class="seg" role="group" aria-label="Продължителност">
+          <button id="p20" aria-pressed="false">20 мин</button><button id="p30" aria-pressed="true">30 мин</button>
         </div>
-        <h3 id="bname">Name game</h3>
+        <h3 id="bname">Игра с името</h3>
         <div class="clock" id="clock">3:00</div>
         <p id="bwhat"></p>
-        <div class="btns"><button class="pri" id="go">Start</button><button id="next">Next block</button><button id="reset">Reset</button></div>
+        <div class="btns"><button class="pri" id="go">Старт</button><button id="next">Следващ блок</button><button id="reset">Отначало</button></div>
       </div>
       <div>
         <ul class="blocks" id="blocks"></ul>
-        <h3 style="margin-top:22px;font-size:19px">Days trained this week</h3>
+        <h3 style="margin-top:22px;font-size:19px">Дни с тренировка тази седмица</h3>
         <div class="week" id="week"></div>
       </div>
     </div>
@@ -184,23 +179,23 @@ footer p{opacity:.9}
 
 <section class="band sky" id="before">
   <div class="in">
-    <h2>Before you start: the marker word and the pay</h2>
-    <p>Pick one marker word, <b>"Yes!"</b>, and say it the instant he does the right thing, then deliver a treat within two seconds. The word is a photo of the exact moment he got it right; it is what makes a "slow" dog suddenly understand. Charge it first: say "Yes!" and give a treat, 10 times in a row, with no exercise at all.</p>
+    <h2>Преди да започнеш: думата-маркер и наградата</h2>
+    <p>Избери една дума-маркер, <b>„Да!“</b>, и я казвай в мига, в който направи правилното нещо, а после дай лакомство до две секунди. Думата е като снимка на точния момент, в който е успял; тя помага на „бавното“ куче изведнъж да разбере. Първо я „зареди“: кажи „Да!“ и дай лакомство 10 пъти подред, без никакво упражнение.</p>
     <div class="two">
       <div>
-        <h3>Match the treat to the difficulty</h3>
-        <p class="sub">Outside is full of smells, dogs and birds. Kibble can't compete with that, so bring out the good stuff where it's hard.</p>
+        <h3>Лакомството според трудността</h3>
+        <p class="sub">Навън е пълно с миризми, кучета и птици. Гранулите не могат да се борят с това, затова вади хубавите неща там, където е трудно.</p>
         <div class="rows" id="ladder"></div>
       </div>
       <div>
-        <h3>Gear that helps</h3>
+        <h3>Полезна екипировка</h3>
         <div class="gear">
-          <div><b>Front-clip harness</b>Leash clips on his chest, so when he pulls he gets turned sideways instead of forward.</div>
-          <div><b>Fixed 1.5–2 m leash</b>Same length every walk, so the rule "slack means go" is always clear.</div>
-          <div><b>5–10 m long line</b>For recall practice and sniff time in open spaces.</div>
-          <div><b>Treat pouch</b>On your left hip, so rewards come fast and at the right place.</div>
-          <div class="bad"><b>Skip: retractable leads</b>They teach him that pulling makes the leash longer.</div>
-          <div class="bad"><b>Skip: choke and prong collars</b>Pain can make a teenage dog more excitable or reactive, not calmer.</div>
+          <div><b>Нагръдник с халка отпред</b>Каишката се закача на гърдите, така че когато дърпа, се завърта настрани, а не напред.</div>
+          <div><b>Фиксирана каишка 1,5–2 м</b>Една и съща дължина всеки път, за да е ясно правилото „свободна каишка = вървим“.</div>
+          <div><b>Дълъг повод 5–10 м</b>За упражнения за повикване и душене на открито.</div>
+          <div><b>Чантичка за лакомства</b>На лявото бедро, за да идва наградата бързо и на правилното място.</div>
+          <div class="bad"><b>Без: рулетка</b>Учи го, че когато дърпа, каишката става по-дълга.</div>
+          <div class="bad"><b>Без: задушаващ или шипов нашийник</b>Болката може да направи младото куче по-превъзбудено или реактивно, а не по-спокойно.</div>
         </div>
       </div>
     </div>
@@ -209,35 +204,35 @@ footer p{opacity:.9}
 
 <section class="band" id="basics">
   <div class="in">
-    <h2>The basics: eight foundations to build on</h2>
-    <p class="sub">Teach each one indoors first, with nothing else going on. Do 5–10 repetitions, then switch to something else. Move up a level when he's right about 8 times out of 10.</p>
+    <h2>Основите: осем упражнения, върху които да градиш</h2>
+    <p class="sub">Учи всяко първо вкъщи, без нищо друго наоколо. Прави 5–10 повторения, после смени упражнението. Минавай на следващо ниво, когато успява около 8 от 10 пъти.</p>
     <div class="grid" id="basicsGrid"></div>
   </div>
 </section>
 
 <section class="band sky" id="pulling">
   <div class="in">
-    <h2>Stop the pulling: a tight leash never gets him anywhere</h2>
-    <p>Dogs walk faster than people, so pulling isn't bad behaviour. It's what he has learned works. Your job is to make two things true on every walk: a tight leash makes the world stop, and walking by your leg pays better than anything else. Be strict about it: if pulling works even sometimes, he'll keep trying, like a slot machine.</p>
+    <h2>Без дърпане: опъната каишка никога не го води никъде</h2>
+    <p>Кучетата вървят по-бързо от хората, така че дърпането не е лошо поведение. Просто е научил, че работи. Твоята задача е на всяка разходка да са верни две неща: опъната каишка спира света, а ходенето до крака ти се плаща по-добре от всичко друго. Бъди строг: ако дърпането проработи дори понякога, ще продължи да опитва, като с ротативка.</p>
     <div class="grid" id="leashGrid"></div>
 
     <div class="two">
       <div>
-        <h3>How a training walk goes</h3>
+        <h3>Как протича една тренировъчна разходка</h3>
         <ol class="walkplan">
-          <li><div><b>Calm at the door.</b> Ask for a sit. Reach for the handle; if he gets up, the hand goes back. The door opens only while he's sitting. Rushing out the door is where the pulling starts.</div></li>
-          <li><div><b>Sniff zone, 3–5 minutes.</b> Say "Go sniff" and let him explore on a loose leash. Sniffing tires a dog's brain faster than running.</div></li>
-          <li><div><b>Loose-leash practice, 10 minutes.</b> Lots of treats by your leg, stop when the leash tightens, turn and go when he charges.</div></li>
-          <li><div><b>"Find it" breaks.</b> Toss 3 treats in the grass. A great reset when he's getting too excited.</div></li>
-          <li><div><b>Calm walk home</b>, and a settle on his mat with a chew.</div></li>
+          <li><div><b>Спокойствие на вратата.</b> Поискай „Седни“. Посегни към дръжката; ако стане, ръката се връща. Вратата се отваря само докато седи. Изскачането през вратата е мястото, където започва дърпането.</div></li>
+          <li><div><b>Зона за душене, 3–5 минути.</b> Кажи „Души!“ и го остави да изследва на свободна каишка. Душенето изморява мозъка на кучето по-бързо от тичането.</div></li>
+          <li><div><b>Упражнение на свободна каишка, 10 минути.</b> Много лакомства до крака ти, спиране при опъване, обръщане и тръгване, когато се засили.</div></li>
+          <li><div><b>Почивки с „Търси!“</b> Хвърли 3 лакомства в тревата. Чудесен рестарт, когато се превъзбуди.</div></li>
+          <li><div><b>Спокойно прибиране</b> и почивка на постелката с нещо за дъвчене.</div></li>
         </ol>
       </div>
       <div>
-        <h3>How often to reward walking at your side</h3>
-        <p class="sub">Steps between treats. Start very generous, then stretch it out. If he starts pulling again, go back a week.</p>
+        <h3>Колко често да награждаваш ходенето до теб</h3>
+        <p class="sub">Крачки между лакомствата. Започни много щедро, после разреждай. Ако пак започне да дърпа, върни се една седмица назад.</p>
         <div class="rows" id="rate"></div>
-        <p class="sub" style="margin-top:14px">Life rewards count too: "Go sniff" at a tree he likes is a great payment for 20 nice steps.</p>
-        <p class="sub">On days you can't train, keep walks short and in quiet places rather than letting pulling pay off.</p>
+        <p class="sub" style="margin-top:14px">Наградите от живота също се броят: „Души!“ при любимото му дърво е чудесно заплащане за 20 хубави крачки.</p>
+        <p class="sub">В дни, когато не можеш да тренираш, прави кратки разходки на тихи места, вместо да оставяш дърпането да му се отплати.</p>
       </div>
     </div>
   </div>
@@ -245,45 +240,45 @@ footer p{opacity:.9}
 
 <section class="band" id="tricks">
   <div class="in">
-    <h2>Tricks: fun that builds focus</h2>
-    <p class="sub">Tricks use the same skills as obedience (watching you, following your hand) but feel like play, so they're a great way to end a session or burn energy on rainy days.</p>
+    <h2>Трикове: забавление, което изгражда фокус</h2>
+    <p class="sub">Триковете използват същите умения като послушанието (да те гледа, да следва ръката ти), но са като игра. Чудесни са за край на тренировката или за изразходване на енергия в дъждовни дни.</p>
     <div class="grid" id="trickGrid"></div>
   </div>
 </section>
 
 <section class="band sky" id="plan">
   <div class="in">
-    <h2>Four weeks: same exercises, harder places</h2>
-    <p>Dogs don't generalise well. "Sit" in the kitchen is a different skill from "sit" in the park. Each week, take what he knows somewhere a bit more distracting, and expect to go back to easy mode there for a day or two.</p>
+    <h2>Четири седмици: същите упражнения, по-трудни места</h2>
+    <p>Кучетата не обобщават добре. „Седни“ в кухнята е различно умение от „Седни“ в парка. Всяка седмица пренасяй наученото на малко по-разсейващо място и очаквай там да се върнеш към лесния режим за ден-два.</p>
     <ol class="steps">
-      <li><h3>Week 1: indoors</h3><p>Charge "Yes!". Name game, look, sit, touch, settle. Leash on inside the house: reward him at your left leg every step or two.</p></li>
-      <li><h3>Week 2: garden or yard</h3><p>Add down, stay (just duration) and leave it. On walks, start "Stop and wait" for the first 10 minutes.</p></li>
-      <li><h3>Week 3: quiet street</h3><p>Stay with distance, recall on the long line, "Turn and go". Start spin and paw.</p></li>
-      <li><h3>Week 4: busier places</h3><p>Practise near the park, other dogs at a distance. Switch from lures to hand signals and fewer treats.</p></li>
+      <li><h3>Седмица 1: вкъщи</h3><p>„Зареди“ „Да!“. Игра с името, поглед, седни, нос в ръка, място. Каишка вкъщи: награждавай го до левия ти крак на всяка крачка-две.</p></li>
+      <li><h3>Седмица 2: двор или градина</h3><p>Добави легни, стой (само продължителност) и остави. На разходка започни „Бъди дърво“ за първите 10 минути.</p></li>
+      <li><h3>Седмица 3: тиха улица</h3><p>Стой с разстояние, повикване на дълъг повод, „Обърни се и тръгни“. Започни „Завърти се“ и „Лапа“.</p></li>
+      <li><h3>Седмица 4: по-оживени места</h3><p>Тренирай близо до парка, с други кучета на разстояние. Мини от примамка към жестове и по-малко лакомства.</p></li>
     </ol>
-    <p style="margin-top:18px"><b>The golden rule:</b> if he fails twice in a row, the exercise is too hard. Make it easier (closer, shorter, quieter, better treat), get three wins, then try again.</p>
+    <p style="margin-top:18px"><b>Златното правило:</b> ако сгреши два пъти подред, упражнението е твърде трудно. Направи го по-лесно (по-близо, по-кратко, по-тихо, по-хубаво лакомство), вземи три успеха и опитай пак.</p>
   </div>
 </section>
 
 <section class="band" id="help">
   <div class="in">
-    <h2>When he "doesn't listen"</h2>
-    <p class="sub">Almost always one of these. None of them mean he's stupid.</p>
+    <h2>Когато „не слуша“</h2>
+    <p class="sub">Почти винаги е едно от тези. Нито едно не значи, че е глупав.</p>
     <div class="fix">
-      <div><h3>He ignores me outside</h3><p>Too many distractions for his level. Move further from the distraction, use better treats, or go back indoors for that skill.</p></div>
-      <div><h3>I say "sit, sit, SIT"</h3><p>Say a cue once. If he doesn't respond, help him with the lure. Repeating it teaches him the first few don't count.</p></div>
-      <div><h3>He only works if he sees food</h3><p>Fade the lure after 5 good reps: same hand motion, empty hand, treat from the pouch.</p></div>
-      <div><h3>He gets bitey or zoomy</h3><p>He's tired or overexcited. Sessions are too long. End sooner, with an easy win, then a chew or a sniff.</p></div>
-      <div><h3>He knows it at home but not at the park</h3><p>Normal. Re-teach it there at kindergarten level for a day or two.</p></div>
-      <div><h3>He comes back slowly, or not at all</h3><p>Never call him to end fun or to scold him. Pay big for recalls, then often let him go back to playing.</p></div>
+      <div><h3>Навън не ми обръща внимание</h3><p>Разсейванията са твърде много за нивото му. Отдалечи се от тях, вземи по-хубави лакомства или се върни вкъщи за това умение.</p></div>
+      <div><h3>Казвам „седни, седни, СЕДНИ“</h3><p>Казвай командата веднъж. Ако не реагира, помогни му с примамката. Повторенията го учат, че първите няколко не се броят.</p></div>
+      <div><h3>Работи само ако вижда храна</h3><p>Махни примамката след 5 добри повторения: същото движение, празна ръка, лакомство от чантичката.</p></div>
+      <div><h3>Хапе или полудява</h3><p>Изморен е или превъзбуден. Тренировките са твърде дълги. Приключвай по-рано, с лесен успех, после нещо за дъвчене или душене.</p></div>
+      <div><h3>Вкъщи го може, в парка не</h3><p>Нормално е. Научи го пак там, на ниво детска градина, за ден-два.</p></div>
+      <div><h3>Идва бавно или изобщо не идва</h3><p>Никога не го викай, за да свърши забавлението или за да му се караш. Плащай щедро за всяко идване и често го пускай обратно да играе.</p></div>
     </div>
   </div>
 </section>
 
 <footer class="band">
   <div class="in">
-    <h3>When to get extra help</h3>
-    <p>If he lunges, barks or growls at people or dogs, guards food or toys, or seems scared on walks, book a qualified positive-reinforcement trainer or behaviourist. A sudden change in behaviour is also worth a vet check: pain often looks like "not listening". Keep jumping and long runs gentle until your vet says his joints are done growing, especially in large breeds.</p>
+    <h3>Кога да потърсиш помощ</h3>
+    <p>Ако се хвърля, лае или ръмжи на хора или кучета, пази храна или играчки, или изглежда уплашен на разходка, потърси квалифициран треньор или поведенчески специалист, който работи с позитивно подкрепление. Внезапна промяна в поведението също е повод за ветеринар: болката често изглежда като „не слуша“. Внимавай със скачането и дългото тичане, докато ветеринарят не каже, че ставите му са приключили растежа си, особено при големите породи.</p>
   </div>
 </footer>
 
@@ -302,12 +297,11 @@ const lure=(cls,x,y)=>`<g class="${cls}" style="transform:translate(${x}px,${y}p
 const fist=(x,y)=>`<g transform="translate(${x} ${y})">${sleeve}<ellipse cx="0" cy="0" rx="10" ry="8.5" fill="${SK}"/><path d="M-6 -4 v8 M-2 -5 v9 M2 -5 v9" stroke="#b97c55" stroke-width="1.2"/></g>`;
 const palm=(x,y)=>`<g transform="translate(${x} ${y})">${sleeve}<ellipse cx="0" cy="0" rx="6" ry="13" fill="${SK}"/><ellipse cx="3" cy="10" rx="3" ry="6" fill="${SK}" transform="rotate(-30 3 10)"/></g>`;
 const palmUp=(x,y)=>`<g transform="translate(${x} ${y})">${sleeve}<ellipse cx="0" cy="0" rx="14" ry="5" fill="${SK}"/></g>`;
-const yes=(x,y,c='',t='Yes!')=>`<g class="ys ${c}"><rect x="${x-26}" y="${y-14}" width="52" height="24" rx="12" fill="#d4e83a" stroke="#10202c" stroke-width="1.5"/><text x="${x}" y="${y+3}" text-anchor="middle" font-size="13" font-weight="700" fill="#10202c">${t}</text></g>`;
+const yes=(x,y,c='',t='Да!')=>`<g class="ys ${c}"><rect x="${x-26}" y="${y-14}" width="52" height="24" rx="12" fill="#d4e83a" stroke="#10202c" stroke-width="1.5"/><text x="${x}" y="${y+3}" text-anchor="middle" font-size="13" font-weight="700" fill="#10202c">${t}</text></g>`;
 const ground=`<rect x="0" y="140" width="260" height="20" fill="var(--h2)"/>`;
 const lbl=(x,y,t)=>`<text x="${x}" y="${y}" font-size="12" fill="var(--mute)" text-anchor="middle">${t}</text>`;
 const svg=(b,vb='0 0 260 160',lab='')=>`<svg viewBox="${vb}" role="img" aria-label="${lab}">${b}</svg>`;
 
-// hero
 {
  const tree=(x,s)=>`<g transform="translate(${x} 270) scale(${s})"><rect x="-6" y="-70" width="12" height="70" fill="#7a5233"/><circle cx="0" cy="-90" r="34" fill="var(--h3)"/><circle cx="-20" cy="-72" r="22" fill="var(--h3)"/><circle cx="20" cy="-74" r="24" fill="var(--h3)"/></g>`;
  const trees=[60,230,330,470].map((x,i)=>tree(x,[.9,1.2,.7,1][i])).join('');
@@ -325,68 +319,66 @@ const svg=(b,vb='0 0 260 160',lab='')=>`<svg viewBox="${vb}" role="img" aria-lab
   <path d="M172 -64 Q236 4 294 -50" stroke="${CO}" stroke-width="2.6" fill="none"/>
   <g class="walk" transform="translate(262 0)">${stand()}</g>
  </g>
- <text x="352" y="333" font-size="15" fill="var(--ink)" text-anchor="middle">loose "J" leash: we keep walking</text>`;
+ <text x="352" y="333" font-size="15" fill="var(--ink)" text-anchor="middle">свободна каишка: вървим напред</text>`;
 }
 
-// basics
 const basics=[
-{n:'Name game and "look"',w:'Attention comes first. If he isn\'t looking at you, he can\'t hear you.',
- s:['Say his name once, happily. The instant he looks at you: "Yes!" and a treat.','Hold a treat up by your eyes and wait silently. Eyes meet yours: "Yes!" and treat.','Build up to 3 seconds of eye contact.','Play it at random moments around the house, then in the garden.'],
- ok:'Move on when his head whips round 8 times out of 10.',no:'Never use his name to scold him. It should always mean good news.',
- p:()=>svg(`${ground}<g transform="translate(70 140)">${stand('lookH')}</g><g transform="translate(222 140) scale(-1 1)">${person('up')}</g><path d="M120 76 L196 28" stroke="var(--mute)" stroke-dasharray="4 4" class="ys cyl"/>${yes(150,30,'cyl')}`,'0 0 260 160','Dog looks up from a treat into the trainer\'s eyes'),cls:'cyl'},
-{n:'Sit',w:'The "please" of dog manners: before the door, the food bowl, the leash going on.',
- s:['Treat at his nose, then move it slowly up and back over his head.','His bottom drops as his head goes up. The moment it touches the floor: "Yes!" and treat.','After 5 good reps, make the same motion with an empty hand and pay from the pouch.','Add the word "Sit" just before the hand signal once he does it every time.'],
- ok:'Ready when he sits 8/10 for the hand signal alone.',no:'Don\'t push his bottom down or repeat "sit, sit, sit".',
- p:()=>svg(`${ground}<g transform="translate(80 140)"><g class="a">${stand()}</g><g class="b">${sit()}</g></g>${lure('hSit',152,84)}${yes(50,30)}`,'0 0 260 160','Treat lure moves up over the dog\'s head and he sits'),cls:'cy'},
-{n:'Down',w:'The calm position. A dog lying down can\'t be jumping or pulling.',
- s:['From a sit, put the treat at his nose and lower it straight down between his paws.','Slowly slide it along the floor towards you. Elbows touch down: "Yes!", treat on the floor.','If his bottom pops up, reset and go slower. At first, reward just his head going low.','Fade the lure the same way as sit.'],
- ok:'Ready when he lies down from a hand pointing to the floor.',no:'Moving the treat away too fast; he\'ll stand up to follow it.',
- p:()=>svg(`${ground}<g transform="translate(80 140)"><g class="a">${stand()}</g><g class="b">${down()}</g></g>${lure('hDown',152,84)}${yes(200,40)}`,'0 0 260 160','Treat lure goes to the floor and the dog lies down'),cls:'cy'},
-{n:'Stay',w:'Raise one of the "3 Ds" at a time: duration, distance, distraction.',
- s:['Ask for a sit, show a flat palm, say "Stay". Count 2 seconds, "Yes!", treat, then release with "Okay!".','Duration first: 2, 5, 10, 20, 30 seconds.','Then distance: one step back, step in, reward. Then 2, 3, 5 steps.','Then distractions: drop a glove, bounce a ball. Always walk back to him to reward.'],
- ok:'Ready when he holds 30 seconds with you 5 steps away indoors.',no:'Calling him out of a stay. Go back and release him, or he\'ll learn to break it.',
- p:()=>svg(`${ground}<g transform="translate(60 140)">${sit()}</g><g class="pSt walk" style="transform:translate(150px,140px) scale(-1,1)">${person()}</g>${yes(110,30,'ysB')}`,'0 0 260 160','Dog stays sitting while the trainer steps back and returns'),cls:''},
-{n:'Come',w:'The most important cue for his safety, and the one that needs the biggest pay.',
- s:['Indoors, say "Come!" once, happily, and back away a few steps. Moving away makes him chase you.','When he reaches you, touch his collar, "Yes!", and a jackpot of 3–5 treats.','Play ping-pong: two people take turns calling him across the house or garden.','Outside, use a 5–10 m long line. No off-leash recalls until he comes 9 times out of 10.'],
- ok:'Ready for the long line when he races to you every time indoors.',no:'Never call him for something unpleasant, and never punish him for coming, however late.',
- p:()=>svg(`${ground}<g class="dCome walk" style="transform:translate(132px,140px)">${stand()}</g><g transform="translate(232 140) scale(-1 1)">${person()}</g>${yes(90,30)}`,'0 0 260 160','Dog runs to the trainer when called'),cls:'cy'},
-{n:'Leave it',w:'A lifesaver on walks: chicken bones, rubbish, things he shouldn\'t eat.',
- s:['Close a treat in your fist in front of his nose. Let him sniff, lick and paw. Say nothing.','The moment he backs off, "Yes!" and a treat from your other hand.','When he backs off straight away, add "Leave it" as you present the fist.','Next: treat on the floor under your hand, then uncovered, then walking past food on leash.'],
- ok:'Ready when he looks at you instead of the fist.',no:'Never give him the treat he was told to leave; the reward always comes from you.',
- p:()=>svg(`${ground}<g class="dLeave"><g transform="translate(64 140)">${stand('leaveH')}</g></g>${fist(140,84)}${yes(190,34)}`,'0 0 260 160','Dog sniffs a closed fist, then backs off and gets rewarded'),cls:'cy'},
-{n:'Touch (hand target)',w:'Your secret weapon for walks: a nose-to-palm bump brings him back to your side.',
- s:['Hold a flat palm a few centimetres from his nose. He sniffs it, nose bumps palm: "Yes!" and treat.','10 reps, then move your hand left, right, higher, lower.','Add the word "Touch" once he bumps it every time.','On walks, hold your palm by your leg: he comes back to your side.'],
- ok:'Ready when he follows your palm across the room.',no:'Pushing your hand into his face. Let him come to it.',
- p:()=>svg(`${ground}<g class="dTouch"><g transform="translate(58 140)">${stand()}</g></g>${palm(152,80)}${yes(200,34)}`,'0 0 260 160','Dog bumps the trainer\'s open palm with his nose'),cls:'cy'},
-{n:'Settle on a mat',w:'The off switch. Teenage dogs need to learn that calm is rewarded too.',
- s:['Put a towel or mat down. Reward one paw on it, then all four, then lying down on it.','While he\'s lying there, calmly place a treat between his paws every few seconds.','Slowly stretch the time between treats.','End every session with 2 minutes of settle. Later, use it in cafés or when visitors come.'],
- ok:'Ready when he goes to the mat and lies down by himself.',no:'Excited praise; keep your voice low and slow here.',
- p:()=>svg(`${ground}<rect x="40" y="132" width="150" height="10" rx="4" fill="${CO}" opacity=".85"/><g transform="translate(100 140)">${down()}</g><circle class="drop" cx="0" cy="0" r="4.5" fill="${TR}" style="transform:translate(152px,128px)"/>${lbl(130,24,'calm treat between paws')}`,'0 0 260 160','Dog lies relaxed on a mat while a treat is placed between his paws'),cls:''}
+{n:'Игра с името и „Гледай“',w:'Вниманието е на първо място. Ако не те гледа, не може да те чуе.',
+ s:['Кажи името му веднъж, весело. В мига, в който те погледне: „Да!“ и лакомство.','Вдигни лакомство до очите си и чакай мълчаливо. Срещне ли погледа ти: „Да!“ и лакомство.','Стигни до 3 секунди зрителен контакт.','Играй я в случайни моменти из къщата, после в двора.'],
+ ok:'Продължи, когато обръща глава 8 от 10 пъти.',no:'Никога не използвай името му, за да му се караш. То трябва винаги да значи нещо хубаво.',
+ p:()=>svg(`${ground}<g transform="translate(70 140)">${stand('lookH')}</g><g transform="translate(222 140) scale(-1 1)">${person('up')}</g><path d="M120 76 L196 28" stroke="var(--mute)" stroke-dasharray="4 4" class="ys cyl"/>${yes(150,30,'cyl')}`,'0 0 260 160','Кучето вдига поглед от лакомството към очите на човека'),cls:'cyl'},
+{n:'Седни',w:'„Моля“-то на кучешките обноски: преди вратата, купичката, слагането на каишката.',
+ s:['Лакомство до носа му, после го движи бавно нагоре и назад над главата му.','Задникът пада, когато главата се вдига. В мига, в който докосне пода: „Да!“ и лакомство.','След 5 добри повторения прави същото движение с празна ръка и плащай от чантичката.','Добави думата „Седни“ точно преди жеста, когато го прави всеки път.'],
+ ok:'Готов е, когато сяда 8 от 10 пъти само на жест.',no:'Не натискай задника му и не повтаряй „седни, седни, седни“.',
+ p:()=>svg(`${ground}<g transform="translate(80 140)"><g class="a">${stand()}</g><g class="b">${sit()}</g></g>${lure('hSit',152,84)}${yes(50,30)}`,'0 0 260 160','Лакомството минава над главата на кучето и то сяда'),cls:'cy'},
+{n:'Легни',w:'Спокойната позиция. Легнало куче не може да скача или да дърпа.',
+ s:['От „седни“ сложи лакомството до носа му и го свали право надолу между лапите му.','Бавно го плъзни по пода към себе си. Лактите докоснат пода: „Да!“, лакомство на пода.','Ако задникът се вдигне, започни пак и по-бавно. В началото награждавай само ниско сведената глава.','Махни примамката както при „Седни“.'],
+ ok:'Готов е, когато ляга на ръка, сочеща към пода.',no:'Твърде бързо дърпане на лакомството; ще стане, за да го последва.',
+ p:()=>svg(`${ground}<g transform="translate(80 140)"><g class="a">${stand()}</g><g class="b">${down()}</g></g>${lure('hDown',152,84)}${yes(200,40)}`,'0 0 260 160','Лакомството отива към пода и кучето ляга'),cls:'cy'},
+{n:'Стой',w:'Повишавай само едно от трите „П“ наведнъж: продължителност, разстояние, разсейване.',
+ s:['Поискай „Седни“, покажи отворена длан, кажи „Стой“. Броиш 2 секунди, „Да!“, лакомство, после го освободи със „Свободен!“.','Първо продължителност: 2, 5, 10, 20, 30 секунди.','После разстояние: една крачка назад, връщаш се, награда. После 2, 3, 5 крачки.','После разсейване: пусни ръкавица, подхвърли топка. Винаги се връщай при него, за да го наградиш.'],
+ ok:'Готов е, когато издържи 30 секунди с теб на 5 крачки, вкъщи.',no:'Да го викаш от „Стой“. Върни се и го освободи, иначе ще се научи да го нарушава.',
+ p:()=>svg(`${ground}<g transform="translate(60 140)">${sit()}</g><g class="pSt walk" style="transform:translate(150px,140px) scale(-1,1)">${person()}</g>${yes(110,30,'ysB')}`,'0 0 260 160','Кучето остава седнало, докато човекът отстъпва и се връща'),cls:''},
+{n:'Ела',w:'Най-важната команда за безопасността му и тази, която изисква най-голямата награда.',
+ s:['Вкъщи кажи „Ела!“ веднъж, весело, и отстъпи няколко крачки назад. Когато се отдалечаваш, той те гони.','Когато стигне до теб, хвани нашийника, „Да!“ и джакпот от 3–5 лакомства.','Играйте „пинг-понг“: двама души се редуват да го викат из къщата или двора.','Навън използвай дълъг повод 5–10 м. Без повикване без каишка, докато не идва 9 от 10 пъти.'],
+ ok:'Готов за дългия повод, когато всеки път тича към теб вкъщи.',no:'Никога не го викай за нещо неприятно и никога не го наказвай, че е дошъл, колкото и късно да е.',
+ p:()=>svg(`${ground}<g class="dCome walk" style="transform:translate(132px,140px)">${stand()}</g><g transform="translate(232 140) scale(-1 1)">${person()}</g>${yes(90,30)}`,'0 0 260 160','Кучето тича към човека, когато го повикат'),cls:'cy'},
+{n:'Остави',w:'Спасява живот на разходка: пилешки кокали, боклуци, неща, които не бива да яде.',
+ s:['Стисни лакомство в юмрук пред носа му. Остави го да души, ближе и рови с лапа. Не казвай нищо.','В мига, в който се отдръпне: „Да!“ и лакомство от другата ти ръка.','Когато се отдръпва веднага, добави „Остави“, докато показваш юмрука.','След това: лакомство на пода под ръката ти, после открито, после разходка покрай храна на каишка.'],
+ ok:'Готов е, когато гледа теб вместо юмрука.',no:'Никога не му давай лакомството, което му е казано да остави; наградата винаги идва от теб.',
+ p:()=>svg(`${ground}<g class="dLeave"><g transform="translate(64 140)">${stand('leaveH')}</g></g>${fist(140,84)}${yes(190,34)}`,'0 0 260 160','Кучето души стиснат юмрук, после се отдръпва и получава награда'),cls:'cy'},
+{n:'Нос в ръка („Пипни“)',w:'Тайното ти оръжие за разходките: докосване с нос до дланта го връща до теб.',
+ s:['Дръж отворена длан на няколко сантиметра от носа му. Той я подушва, носът докосва дланта: „Да!“ и лакомство.','10 повторения, после мести ръката наляво, надясно, по-високо, по-ниско.','Добави думата „Пипни“, когато я докосва всеки път.','На разходка дръж дланта до крака си: той се връща до теб.'],
+ ok:'Готов е, когато следва дланта ти през стаята.',no:'Да буташ ръката в лицето му. Остави го той да дойде до нея.',
+ p:()=>svg(`${ground}<g class="dTouch"><g transform="translate(58 140)">${stand()}</g></g>${palm(152,80)}${yes(200,34)}`,'0 0 260 160','Кучето докосва с нос отворената длан на човека'),cls:'cy'},
+{n:'Място (на постелка)',w:'Бутонът за изключване. Младите кучета трябва да научат, че и спокойствието се награждава.',
+ s:['Сложи кърпа или постелка. Награждавай една лапа върху нея, после четирите, после лягане върху нея.','Докато лежи, спокойно слагай лакомство между лапите му на всеки няколко секунди.','Бавно увеличавай времето между лакомствата.','Завършвай всяка тренировка с 2 минути „Място“. По-късно го използвай в кафене или при гости.'],
+ ok:'Готов е, когато сам отива на постелката и ляга.',no:'Възбудена похвала; тук гласът ти е тих и бавен.',
+ p:()=>svg(`${ground}<rect x="40" y="132" width="150" height="10" rx="4" fill="${CO}" opacity=".85"/><g transform="translate(100 140)">${down()}</g><circle class="drop" cx="0" cy="0" r="4.5" fill="${TR}" style="transform:translate(152px,128px)"/>${lbl(130,24,'спокойно лакомство между лапите')}`,'0 0 260 160','Кучето лежи отпуснато на постелка, а между лапите му се слага лакомство'),cls:''}
 ];
 const tricks=[
-{n:'Spin',w:'Burns energy indoors and teaches him to follow your hand closely.',
- s:['Hold a treat at his nose and draw a wide circle at head height.','Full circle: "Yes!" and treat. Turn in both directions.','After 5 reps, make your hand circle smaller and higher.','Add "Spin" (and "Twist" for the other way).'],ok:'Done when a small finger circle sends him round.',no:'Going too fast; he\'ll lose the treat and give up.',
- p:()=>svg(`${ground}<g transform="translate(120 140)"><g class="spin">${stand()}</g></g>${lure('hSpin',198,84)}<ellipse cx="128" cy="88" rx="72" ry="20" fill="none" stroke="var(--mute)" stroke-dasharray="4 5"/>`,'0 0 260 160','Dog turns in a circle following a treat'),cls:''},
-{n:'Paw',w:'An easy win that dogs love. Great for confidence and for checking his feet.',
- s:['Ask for a sit. Hold a treat in a closed fist low, near his front paw.','Wait. When he paws at your hand: "Yes!" and open it.','Then present an open palm. Paw lands on it: "Yes!" and treat.','Add "Paw", then ask for the other one too.'],ok:'Done when he offers a paw to your open palm.',no:'Lifting his paw for him; let him work it out.',
- p:()=>svg(`${ground}<g transform="translate(90 140)">${sit('paw')}</g>${palmUp(150,116)}${yes(200,34)}`,'0 0 260 160','Sitting dog lifts a front paw onto the trainer\'s palm'),cls:'cy'},
-{n:'Bow',w:'A play bow is a lovely stretch and a polite way to say hello.',
- s:['With him standing, lure his nose down and slightly back between his front paws.','His elbows dip but his bottom stays up: "Yes!" right away.','Reward tiny dips at first. Be quick, before he lies down.','Add "Bow" or "Ta-da" once he dips readily.'],ok:'Done when his chest touches the floor with his bottom up.',no:'Waiting too long; if he lies down, just reset.',
- p:()=>svg(`${ground}<g transform="translate(110 140)"><g class="bw">${stand()}</g></g>${lure('hBow',172,84)}${yes(80,30)}`,'0 0 260 160','Dog dips into a play bow following the treat down'),cls:'cy'}
+{n:'Завърти се',w:'Изразходва енергия вкъщи и го учи да следва ръката ти отблизо.',
+ s:['Дръж лакомство до носа му и опиши широк кръг на височината на главата.','Пълен кръг: „Да!“ и лакомство. Въртете в двете посоки.','След 5 повторения прави кръга по-малък и по-високо.','Добави „Завърти се“ (и „Обратно“ за другата посока).'],ok:'Научено, когато малък кръг с пръст го завърта.',no:'Твърде бързо движение; ще изпусне лакомството и ще се откаже.',
+ p:()=>svg(`${ground}<g transform="translate(120 140)"><g class="spin">${stand()}</g></g>${lure('hSpin',198,84)}<ellipse cx="128" cy="88" rx="72" ry="20" fill="none" stroke="var(--mute)" stroke-dasharray="4 5"/>`,'0 0 260 160','Кучето се завърта в кръг след лакомството'),cls:''},
+{n:'Лапа',w:'Лесен успех, който кучетата обожават. Чудесно за увереност и за преглед на лапите.',
+ s:['Поискай „Седни“. Дръж лакомство в стиснат юмрук ниско, до предната му лапа.','Чакай. Когато бутне ръката ти с лапа: „Да!“ и я отвори.','После покажи отворена длан. Лапата падне върху нея: „Да!“ и лакомство.','Добави „Лапа“, после поискай и другата.'],ok:'Научено, когато предлага лапа на отворената ти длан.',no:'Да вдигаш лапата вместо него; остави го сам да се сети.',
+ p:()=>svg(`${ground}<g transform="translate(90 140)">${sit('paw')}</g>${palmUp(150,116)}${yes(200,34)}`,'0 0 260 160','Седнало куче слага предна лапа върху дланта на човека'),cls:'cy'},
+{n:'Поклон',w:'Игривият поклон е хубаво разтягане и учтив начин да каже „здрасти“.',
+ s:['Докато стои прав, свали носа му с лакомството надолу и леко назад между предните лапи.','Лактите се свиват, а задникът остава горе: „Да!“ веднага.','В началото награждавай и малки снишавания. Бъди бърз, преди да легне.','Добави „Поклон“, когато се снишава с готовност.'],ok:'Научено, когато гърдите докосват пода, а задникът е горе.',no:'Твърде дълго чакане; ако легне, просто започни отначало.',
+ p:()=>svg(`${ground}<g transform="translate(110 140)"><g class="bw">${stand()}</g></g>${lure('hBow',172,84)}${yes(80,30)}`,'0 0 260 160','Кучето прави игрив поклон след лакомството'),cls:'cy'}
 ];
 const card=c=>`<article class="card"><div class="pic ${c.cls}">${c.p()}</div><div class="tx"><h3>${c.n}</h3><p class="why">${c.w}</p><ol>${c.s.map(x=>`<li>${x}</li>`).join('')}</ol><p class="ok">${c.ok}</p><p class="no">${c.no}</p></div></article>`;
 document.getElementById('basicsGrid').innerHTML=basics.map(card).join('');
 document.getElementById('trickGrid').innerHTML=tricks.map(card).join('');
 
-// leash cards
 const stopSvg=svg(`<rect x="0" y="140" width="320" height="20" fill="var(--h2)"/>
 <g transform="translate(60 140)">${person()}</g>
 <path class="t1" d="M82 76 L222 90" stroke="${CO}" stroke-width="2.6"/>
 <path class="t2" d="M82 76 Q130 130 180 90" stroke="${CO}" stroke-width="2.6" fill="none"/>
 <g class="dg"><g transform="translate(190 140)">${stand()}</g></g>
-<g class="m1"><circle cx="24" cy="20" r="7" fill="${CO}"/><text x="38" y="25" font-size="14" fill="var(--ink)">Leash tight: you freeze</text></g>
-<g class="m2"><circle cx="24" cy="20" r="7" fill="#d4e83a" stroke="#10202c"/><text x="38" y="25" font-size="14" fill="var(--ink)">He steps back, leash loose: "Yes!"</text></g>
-<g class="m3"><circle cx="24" cy="20" r="7" fill="#5cb85c"/><text x="38" y="25" font-size="14" fill="var(--ink)">Green light: walk on</text></g>`,'0 0 320 160','When the dog pulls the leash tight the person stops; when the dog comes back and the leash loosens, they walk on');
+<g class="m1"><circle cx="84" cy="20" r="6" fill="${CO}"/><text x="95" y="24" font-size="12" fill="var(--ink)">Каишката се опъна: замръзваш</text></g>
+<g class="m2"><circle cx="84" cy="20" r="6" fill="#d4e83a" stroke="#10202c"/><text x="95" y="24" font-size="12" fill="var(--ink)">Отстъпва, каишката е свободна: „Да!“</text></g>
+<g class="m3"><circle cx="84" cy="20" r="6" fill="#5cb85c"/><text x="95" y="24" font-size="12" fill="var(--ink)">Зелена светлина: вървите</text></g>`,'0 0 320 160','Когато кучето опъне каишката, човекът спира; когато кучето се върне и каишката се отпусне, продължават');
 const zoneSvg=svg(`<rect x="0" y="140" width="320" height="20" fill="var(--h2)"/>
 <g class="par2"><g>${Array.from({length:14},(_,i)=>`<path d="M${i*46} 150 l4 -9 l4 9 l4 -7" stroke="var(--h3)" stroke-width="3" fill="none"/>`).join('')}</g></g>
 <circle cx="132" cy="96" r="36" fill="#d4e83a" opacity=".35" stroke="#9fb21a" stroke-dasharray="5 4"/>
@@ -394,18 +386,17 @@ const zoneSvg=svg(`<rect x="0" y="140" width="320" height="20" fill="var(--h2)"/
 <path d="M118 76 Q122 106 138 90" stroke="${CO}" stroke-width="2.6" fill="none"/>
 <g class="walk" transform="translate(106 140)">${stand()}</g>
 <circle class="fall" cx="118" cy="78" r="4.5" fill="${TR}"/>
-<text x="232" y="70" font-size="14" fill="var(--ink)">Treat lands</text><text x="232" y="88" font-size="14" fill="var(--ink)">here, by</text><text x="232" y="106" font-size="14" fill="var(--ink)">your leg</text>`,'0 0 320 160','Dog walks beside the person and gets treats right next to the person\'s leg');
+<text x="224" y="70" font-size="14" fill="var(--ink)">Лакомството</text><text x="224" y="88" font-size="14" fill="var(--ink)">идва тук,</text><text x="224" y="106" font-size="14" fill="var(--ink)">до крака ти</text>`,'0 0 320 160','Кучето върви до човека и получава лакомства точно до крака му');
 const leash=[
-{n:'Stop and wait ("be a tree")',w:'The core rule. Tight leash: you stop dead. Slack leash: you walk.',
- s:['The moment the leash goes tight, stop. Plant your feet, hand on your belly so it doesn\'t stretch.','Say nothing. Wait for him to look back or take a step towards you.','The leash goes slack: "Yes!", treat by your leg, walk on.','Expect a slow walk the first few days. You might only go 50 metres. That\'s fine.'],ok:'Working when he starts checking back as the leash gets tight.',no:'Letting him drag you "just this once". Every success re-teaches pulling.',p:()=>stopSvg,cls:'s6'},
-{n:'Turn and go',w:'For when he charges ahead fast. You become the interesting one.',
- s:['As he rushes ahead, say "This way!" cheerfully and turn 180°.','Walk briskly the other way. He has to catch up.','The moment he arrives at your side: "Yes!" and treat.','Do lots of random turns so he learns to keep an eye on you.'],ok:'Working when he follows your turns without the leash going tight.',no:'Yanking the leash as you turn. Turn your body and let him catch up.',p:()=>svg('','0 0 320 160','Top-down view: the dog pulls ahead, the person turns around and walks off, and the dog catches up to the person\'s side'),cls:'turn'},
-{n:'The treat zone',w:'Where the reward lands is where he\'ll want to be.',
- s:['Always deliver treats right by the seam of your trousers, on the side he walks.','Start indoors: a treat every one or two steps while he\'s by your leg.','Use "Touch" with your palm by your leg to call him back to position.','Talk to him and praise him while he\'s walking nicely; that\'s the moment to notice.'],ok:'Working when he drifts back to your leg by himself.',no:'Handing treats forward in front of him; that pulls him ahead.',p:()=>zoneSvg,cls:''}
+{n:'Спри и чакай („Бъди дърво“)',w:'Основното правило. Опъната каишка: спираш на място. Свободна каишка: вървиш.',
+ s:['В мига, в който каишката се опъне, спри. Стъпи здраво, ръката на корема, за да не се разтяга.','Не казвай нищо. Чакай да се обърне към теб или да направи крачка към теб.','Каишката се отпусне: „Да!“, лакомство до крака ти, тръгвате.','Очаквай бавна разходка първите дни. Може да минете само 50 метра. Няма проблем.'],ok:'Действа, когато започне да се обръща към теб, щом каишката се опъне.',no:'Да го оставиш да те влачи „само този път“. Всеки успех отново го учи да дърпа.',p:()=>stopSvg,cls:'s6'},
+{n:'Обърни се и тръгни',w:'Когато се засили напред. Ти ставаш интересният.',
+ s:['Когато хукне напред, кажи весело „Насам!“ и се обърни на 180°.','Тръгни бързо в обратната посока. Той трябва да те настигне.','В мига, в който стигне до теб: „Да!“ и лакомство.','Прави много случайни обръщания, за да се научи да те наблюдава.'],ok:'Действа, когато следва обръщанията ти, без каишката да се опъва.',no:'Дърпане с каишката при обръщане. Обърни тялото си и го остави да те настигне.',p:()=>svg('','0 0 320 160','Поглед отгоре: кучето дърпа напред, човекът се обръща и тръгва обратно, кучето го настига'),cls:'turn'},
+{n:'Зоната за награда',w:'Където пада наградата, там ще иска да бъде.',
+ s:['Винаги давай лакомството точно до шева на панталона си, от страната, от която върви.','Започни вкъщи: лакомство на всяка крачка-две, докато е до крака ти.','Използвай „Пипни“ с длан до крака си, за да го върнеш на позиция.','Говори му и го хвали, докато върви хубаво; това е моментът да го забележиш.'],ok:'Действа, когато сам се връща до крака ти.',no:'Да подаваш лакомства напред, пред него; това го тегли напред.',p:()=>zoneSvg,cls:''}
 ];
 document.getElementById('leashGrid').innerHTML=leash.map(card).join('');
 
-// turn-and-go top-down animation
 {
  const box=document.querySelector('.turn svg');
  box.innerHTML=`<rect width="320" height="160" fill="var(--h2)" opacity=".5"/><path d="M0 76 H320" stroke="var(--path)" stroke-width="44"/><line id="tl" stroke="${CO}" stroke-width="2.4"/>
@@ -413,7 +404,7 @@ document.getElementById('leashGrid').innerHTML=leash.map(card).join('');
  <g id="tp"><ellipse cx="0" cy="0" rx="8" ry="15" fill="${BL}"/><circle cx="1" cy="0" r="7.5" fill="${SK}"/><path d="M-5 -6 a8 8 0 0 0 0 12 z" fill="#3b2a20"/></g>
  <text id="tt" x="160" y="140" text-anchor="middle" font-size="14" fill="var(--ink)"></text>`;
  const K=[[0,40,72,108,72],[.3,118,72,190,74],[.38,122,72,194,74],[.62,72,80,136,78],[.8,40,82,56,96],[1,22,82,40,96]];
- const L=[[.3,'He pulls ahead…'],[.4,'You turn around, "This way!"'],[.76,'Walk off; he has to catch up'],[1,'At your side: "Yes!" + treat']];
+ const L=[[.3,'Дърпа напред…'],[.4,'Обръщаш се: „Насам!“'],[.76,'Тръгваш; той трябва да те настигне'],[1,'До теб е: „Да!“ + лакомство']];
  const tl=box.querySelector('#tl'),td=box.querySelector('#td'),tp=box.querySelector('#tp'),tt=box.querySelector('#tt');
  let ad=0,ap=0;
  const at=t=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1],f=(t-a[0])/(b[0]-a[0]);return a.slice(1).map((v,j)=>v+(b[j+1]-v)*f)};
@@ -429,35 +420,32 @@ document.getElementById('leashGrid').innerHTML=leash.map(card).join('');
  else{const t0=performance.now();const loop=n=>{draw(((n-t0)/7000)%1);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 }
 
-// bars
 const rowsHtml=(a,max,y)=>a.map(r=>`<div class="row"><span>${r[0]}</span><div><div class="bb ${y?'y':''}" style="width:${Math.max(18,r[1]/max*100)}%">${r[2]}</div></div></div>`).join('');
-document.getElementById('ladder').innerHTML=rowsHtml([['Kibble',20,'indoors, easy stuff'],['Biscuit pieces',40,'garden'],['Cheese',70,'street'],['Chicken, sausage',100,'park, other dogs']],100,true);
-document.getElementById('rate').innerHTML=rowsHtml([['Week 1',2,'every 1–2'],['Week 2',5,'every 3–5'],['Week 3',10,'every 10'],['Week 4',25,'random, 10–30']],25,false);
+document.getElementById('ladder').innerHTML=rowsHtml([['Гранули',20,'вкъщи, лесно'],['Бисквитки',40,'двор'],['Сирене',70,'улица'],['Пиле, кренвирш',100,'парк, кучета']],100,true);
+document.getElementById('rate').innerHTML=rowsHtml([['Седмица 1',2,'на 1–2'],['Седмица 2',5,'на 3–5'],['Седмица 3',10,'на 10'],['Седмица 4',25,'случайно, 10–30']],25,false);
 
-// session timer
 const plans={
-30:[['Name game',3,'10 reps of name, look, "Yes!" in different rooms.'],['Look and touch',4,'Eye contact for 3 seconds, then 10 hand touches. Move your hand around.'],['Sit and down',5,'5 with the lure, 5 with the hand signal only, then sit-down-sit "puppy push-ups".'],['Stay and leave it',5,'Raise only one D at a time. Leave it: fist, then floor.'],['Loose-leash practice',8,'Leash on. Treat at your leg every 1–2 steps, stop when it tightens, turn and go.'],['Trick',3,'One trick, 5–10 reps. Stop while he still wants more.'],['Settle on mat',2,'Calm treats between his paws. Slow voice, slow hands.']],
-20:[['Name game',2,'10 reps of name, look, "Yes!".'],['Look and touch',3,'Eye contact, then hand touches in different positions.'],['Sit and down',4,'Lure a few, then hand signal only.'],['Stay and leave it',3,'Short stays, fist leave it.'],['Loose-leash practice',6,'Treats by your leg, stop when the leash tightens.'],['Settle on mat',2,'Calm treats between his paws.']]};
+30:[['Игра с името',3,'10 повторения: име, поглед, „Да!“ в различни стаи.'],['Поглед и „Пипни“',4,'Зрителен контакт 3 секунди, после 10 докосвания с нос. Мести ръката.'],['Седни и легни',5,'5 с примамка, 5 само с жест, после „кучешки лицеви опори“: седни-легни-седни.'],['Стой и остави',5,'Повишавай само едно „П“ наведнъж. Остави: юмрук, после под.'],['Свободна каишка',8,'С каишка. Лакомство до крака на всяка 1–2 крачки, спираш при опъване, обръщаш се и тръгваш.'],['Трик',3,'Един трик, 5–10 повторения. Спри, докато още иска.'],['Място',2,'Спокойни лакомства между лапите. Бавен глас, бавни ръце.']],
+20:[['Игра с името',2,'10 повторения: име, поглед, „Да!“.'],['Поглед и „Пипни“',3,'Зрителен контакт, после докосвания с нос на различни места.'],['Седни и легни',4,'Няколко с примамка, после само с жест.'],['Стой и остави',3,'Кратки „Стой“, „Остави“ с юмрук.'],['Свободна каишка',6,'Лакомства до крака, спираш при опъване.'],['Място',2,'Спокойни лакомства между лапите.']]};
 let st={p:30,i:0,left:180,run:false};
 try{const s=JSON.parse(localStorage.getItem('dogplan')||'{}');if(s.p===20||s.p===30)st.p=s.p}catch(e){}
 const $=id=>document.getElementById(id);
 const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 const render=()=>{const P=plans[st.p],b=P[st.i];
- $('bname').textContent=b?b[0]:'Done, good dog!';$('bwhat').textContent=b?b[2]:'End with a game or a chew. Same time tomorrow.';
- $('clock').textContent=fmt(Math.max(0,st.left));$('go').textContent=st.run?'Pause':'Start';
+ $('bname').textContent=b?b[0]:'Готово, браво!';$('bwhat').textContent=b?b[2]:'Завърши с игра или нещо за дъвчене. Утре по същото време.';
+ $('clock').textContent=fmt(Math.max(0,st.left));$('go').textContent=st.run?'Пауза':'Старт';
  $('p20').setAttribute('aria-pressed',st.p===20);$('p30').setAttribute('aria-pressed',st.p===30);
- $('blocks').innerHTML=P.map((x,j)=>{const f=j<st.i?100:j===st.i?(1-st.left/(x[1]*60))*100:0;return `<li class="${j===st.i?'on':''}"><span>${x[0]}</span><span>${x[1]} min</span><span class="bar"><i style="width:${f}%"></i></span></li>`}).join('')};
+ $('blocks').innerHTML=P.map((x,j)=>{const f=j<st.i?100:j===st.i?(1-st.left/(x[1]*60))*100:0;return `<li class="${j===st.i?'on':''}"><span>${x[0]}</span><span>${x[1]} мин</span><span class="bar"><i style="width:${f}%"></i></span></li>`}).join('')};
 const setPlan=p=>{st={p,i:0,left:plans[p][0][1]*60,run:false};try{localStorage.setItem('dogplan',JSON.stringify({p}))}catch(e){}render()};
 const nextB=()=>{const P=plans[st.p];st.i=Math.min(P.length,st.i+1);st.left=st.i<P.length?P[st.i][1]*60:0;if(st.i>=P.length){st.run=false;markToday()}render()};
 setInterval(()=>{if(!st.run)return;st.left--;if(st.left<=0)nextB();else render()},1000);
 $('go').onclick=()=>{if(st.i>=plans[st.p].length)setPlan(st.p);st.run=!st.run;render()};
 $('next').onclick=nextB;$('reset').onclick=()=>setPlan(st.p);
 $('p20').onclick=()=>setPlan(20);$('p30').onclick=()=>setPlan(30);
-// week tracker
 const d=new Date(),dow=(d.getDay()+6)%7,mon=new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow);
 const wk=`dogweek-${mon.getFullYear()}-${mon.getMonth()+1}-${mon.getDate()}`;
 let days=[];try{days=JSON.parse(localStorage.getItem(wk)||'[]')}catch(e){}
-const names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const names=['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
 const drawWeek=()=>{$('week').innerHTML=names.map((n,i)=>`<button data-i="${i}" aria-pressed="${days.includes(i)}">${n}</button>`).join('')};
 const saveWeek=()=>{try{localStorage.setItem(wk,JSON.stringify(days))}catch(e){}drawWeek()};
 const markToday=()=>{if(!days.includes(dow)){days.push(dow);saveWeek()}};
