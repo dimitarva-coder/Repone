@@ -164,6 +164,24 @@
   form.addEventListener('change', update);
   $('terms').addEventListener('change', () => { const s = document.querySelector('.err[data-for="terms"]'); if (s) s.textContent = ''; });
   form.addEventListener('submit', submit);
+
+  // Box views: tabs with arrow-key support.
+  const tabs = [...document.querySelectorAll('.boxtabs [role=tab]')];
+  const showTab = (t) => {
+    tabs.forEach((b) => {
+      const on = b === t;
+      b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+      $(b.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => showTab(t));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length]; showTab(n); n.focus();
+    });
+  });
   $('to-full').addEventListener('click', (e) => { e.preventDefault(); $('mode-full').checked = true; update(); $('dryBrand').focus(); });
 
   // Phone: show the total bar while filling the form, hide it once the label with the pay button is on screen.
