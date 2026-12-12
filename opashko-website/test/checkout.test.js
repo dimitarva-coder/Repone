@@ -12,9 +12,9 @@ const good = {
 };
 
 test('price from the catalog: office delivery free, door delivery a visible extra', () => {
-  assert.deepStrictEqual(quote(catalog, { box: 'monthly', size: 'M', delivery: 'office' }), { sub: 38, food: 0, ship: 0, total: 38 });
-  assert.deepStrictEqual(quote(catalog, { box: 'gift', size: 'L', delivery: 'address' }), { sub: 59, food: 0, ship: 2, total: 61 });
-  assert.deepStrictEqual(quote({ ...catalog, freeDeliveryFrom: 50 }, { box: 'gift', size: 'L', delivery: 'address' }), { sub: 59, food: 0, ship: 0, total: 59 });
+  assert.deepStrictEqual(quote(catalog, { box: 'monthly', size: 'M', delivery: 'office' }), { sub: 42, food: 0, ship: 0, total: 42 });
+  assert.deepStrictEqual(quote(catalog, { box: 'gift', size: 'L', delivery: 'address' }), { sub: 63, food: 0, ship: 2, total: 65 });
+  assert.deepStrictEqual(quote({ ...catalog, freeDeliveryFrom: 60 }, { box: 'gift', size: 'L', delivery: 'address' }), { sub: 63, food: 0, ship: 0, total: 63 });
   assert.strictEqual(quote(catalog, { box: 'monthly', size: 'XL', delivery: 'office' }), null);
 });
 
@@ -26,14 +26,14 @@ test('teen age is for dogs only', () => {
 test('quick order (brand chosen by us) costs the classic price', () => {
   const v = validate(catalog, { ...good, foodType: 'mix', dryBrand: 'choose', wetBrand: 'choose', surprises: [] });
   assert.strictEqual(v.ok, true);
-  assert.strictEqual(quote(catalog, v.order).total, 38);
+  assert.strictEqual(quote(catalog, v.order).total, 42);
 });
 
 test('premium brands add the tier surcharge for the size', () => {
   const base = { box: 'monthly', size: 'M', delivery: 'office', pet: 'cat' };
-  assert.strictEqual(quote(catalog, { ...base, foodType: 'dry', dryBrand: 'josera' }).total, 38);
-  assert.strictEqual(quote(catalog, { ...base, foodType: 'mix', dryBrand: 'josera', wetBrand: 'applaws' }).total, 42);
-  assert.strictEqual(quote(catalog, { ...base, size: 'L', foodType: 'wet', wetBrand: 'other' }).total, 60);
+  assert.strictEqual(quote(catalog, { ...base, foodType: 'dry', dryBrand: 'josera' }).total, 42);
+  assert.strictEqual(quote(catalog, { ...base, foodType: 'mix', dryBrand: 'josera', wetBrand: 'applaws' }).total, 46);
+  assert.strictEqual(quote(catalog, { ...base, size: 'L', foodType: 'wet', wetBrand: 'other' }).total, 64);
 });
 
 test('brand must fit the pet and food type; other brand needs a name', () => {
@@ -74,7 +74,7 @@ test('handler: charges the server price by card only, ignoring a tampered price'
   assert.strictEqual(JSON.parse(res.body).url, 'https://checkout.stripe.com/x');
   assert.deepStrictEqual(args.payment_method_types, ['card']);
   assert.strictEqual(args.mode, 'payment');
-  assert.strictEqual(args.line_items[0].price_data.unit_amount, 3800);
+  assert.strictEqual(args.line_items[0].price_data.unit_amount, 4200);
   assert.strictEqual(args.line_items.length, 1);
   assert.strictEqual(args.success_url, 'https://opashko.bg/uspeh.html?session_id={CHECKOUT_SESSION_ID}');
 });

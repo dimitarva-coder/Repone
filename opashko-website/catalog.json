@@ -27,12 +27,12 @@
     "M": {
       "label": "M",
       "kg": "до 3 кг",
-      "price": 38
+      "price": 42
     },
     "L": {
       "label": "L",
       "kg": "до 5 кг",
-      "price": 54
+      "price": 58
     }
   },
   "delivery": {
