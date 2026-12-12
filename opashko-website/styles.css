@@ -1,9 +1,12 @@
-/* VOICE occasion: warm, playful shop for pet owners
+/* VOICE occasion: warm pet shop, finished like a premium gift brand
+   PREMIUM layer at the end: Playfair Display headings, deep teal hero, gold hairlines, quieter shapes
    IDEA a parcel: the order summary is a shipping label on the box
    PICTURE the Opashko symbol (cat + dog in an open box, tails up) large in the hero
    COLOUR cream ground, teal ink and fields, coral and gold from the animals, butter for tape
    TYPE Nunito 900 for display, Nunito 400-700 for text (self-hosted)
    LAYOUT hero text left / symbol right; phone: title, symbol, button; order form + sticky label */
+@font-face{font-family:"Playfair Display";src:url(assets/fonts/playfair-cyrillic.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Playfair Display";src:url(assets/fonts/playfair-latin.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Nunito;src:url(assets/fonts/nunito-cyrillic.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Nunito;src:url(assets/fonts/nunito-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light;--bg:#FFF7EC;--ink:#1F3F44;--teal:#1D5C63;--teal2:#2F7B83;--coral:#F4895F;--coral-ink:#B8502A;--gold:#F2B14C;--butter:#FFD166;--kraft:#E9C9A0;--kraft2:#F4E3CC;--line:#E6D7C3;--err:#B3261E}
@@ -213,4 +216,83 @@ details p{margin:10px 0 0}
   .foot-in{grid-template-columns:1fr}
   .lead{font-size:18px}
 }
+
+/* ---------- premium layer ---------- */
+:root{--bg:#FBF7F0;--deep:#0F3A3F;--gold:#C9A24A;--gold-l:#E7CF94;--line:#E7DED1;--card:0 1px 2px rgba(15,58,63,.05),0 18px 40px -24px rgba(15,58,63,.28)}
+body{font-weight:500;letter-spacing:.005em;font-variant-numeric:lining-nums}
+h1,h2,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.08}
+h1{font-size:clamp(40px,5.2vw,68px)}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-weight:800;letter-spacing:-.01em}
+.btn{background:var(--deep);font-weight:800;font-size:17px;letter-spacing:.01em;box-shadow:0 10px 24px -14px rgba(15,58,63,.7)}
+.btn:hover{background:var(--teal)}
+.btn.small{font-size:15px}
+.btn.gold{background:var(--gold-l);color:var(--deep);box-shadow:none}
+.btn.gold:hover{background:#F2DDA8}
+.btn.ghost{box-shadow:inset 0 0 0 1.5px var(--teal)}
+.top{background:rgba(251,247,240,.92);border-bottom-color:transparent;box-shadow:0 1px 0 var(--line)}
+.brand{font-size:26px}
+nav{gap:28px}
+nav a:not(.btn){font-weight:700;font-size:15px;letter-spacing:.02em;position:relative}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .2s}
+nav a:not(.btn):hover::after{transform:scaleX(1)}
+
+.hero{background:radial-gradient(120% 90% at 85% 40%,#1D5C63 0%,var(--deep) 60%);color:#F4EBDD}
+.hero h1{color:#FBF7F0}
+.hero .lead{color:#E6DCCB}
+.hero .from b{color:var(--gold-l)}
+.hero .trust{gap:12px;font-weight:600;border-top:1px solid rgba(231,207,148,.35);padding-top:22px}
+.hero .trust li{display:block;position:relative;padding-left:30px}
+.hero .trust li::before{position:absolute;left:0;top:.8em;width:18px;height:1.5px;border-radius:0;background:var(--gold);transform:none}
+.hero .trust a{color:var(--gold-l)}
+.hero-pic .disc{background:radial-gradient(circle at 50% 40%,#F6E7CF,#E2C39A);box-shadow:0 0 0 14px rgba(231,207,148,.12),0 0 0 28px rgba(231,207,148,.06)}
+
+.steps-band{background:var(--bg)}
+.steps li{background:#fff;border-radius:20px;padding:24px;box-shadow:var(--card)}
+.steps h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:24px}
+
+.boxes-band{background:var(--deep)}
+.boxcard{background:#FBF7F0;border-radius:20px;box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+.boxcard h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:26px}
+.boxcard .price b{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:34px;color:var(--deep)}
+.tag{background:var(--gold-l);font-weight:800;font-size:13px;letter-spacing:.03em}
+.sizes div{border:1px solid rgba(231,207,148,.4)}
+.sizes b{color:var(--gold-l);font-family:"Playfair Display",Georgia,serif;font-weight:600}
+.brands li{border:1px solid rgba(255,255,255,.18);background:transparent;font-weight:700}
+.brands li.premium{background:transparent;color:var(--gold-l);border-color:var(--gold)}
+
+.boxpanel{border-radius:22px;box-shadow:var(--card)}
+.boxtabs button{border-width:1.5px;font-weight:800}
+.boxtabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep)}
+
+.rules div{background:#fff;border:1px solid var(--line);box-shadow:inset 0 3px 0 -1px var(--gold)}
+.food-band{background:var(--bg)}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--card)}
+.fcard .rank{background:transparent;color:var(--gold);border:1px solid var(--gold);font-weight:800}
+.fcard h3{font-family:"Playfair Display",Georgia,serif;font-weight:600}
+.fcard .figs b{font-family:"Playfair Display",Georgia,serif;font-weight:600;color:var(--deep)}
+
+.order-band{background:#F3EADC}
+fieldset{border:1px solid var(--line);border-radius:20px;box-shadow:var(--card)}
+legend{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:23px;color:var(--deep)}
+.n{background:transparent;color:var(--gold);border:1.5px solid var(--gold);font-family:Nunito,sans-serif;font-weight:800}
+.modes span{border-width:1.5px}
+.modes input:checked+span{border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
+.chips span{border-width:1.5px;background:#fff;font-weight:700}
+.chips input:checked+span{background:var(--deep);border-color:var(--deep)}
+input:not([type=radio]):not([type=checkbox]),select,textarea{background:#fff;border-width:1.5px;border-radius:12px;font-weight:500}
+.ship-label{border:1px solid var(--line);box-shadow:var(--card)}
+.label-head{background:var(--deep)}
+.label-head .to{background:var(--gold-l)}
+.total b{font-family:"Playfair Display",Georgia,serif;font-weight:600;color:var(--deep)}
+.pay{background:var(--deep)}
+
+summary{font-weight:800;color:var(--deep)}
+summary::after{color:var(--gold)}
+details{border-bottom-width:1px}
+.foot{background:var(--deep)}
+.foot h3{color:var(--gold-l);font-weight:700;letter-spacing:.02em}
+.foot-brand span{font-family:Nunito,sans-serif}
+@media (max-width:900px){.paybar{background:var(--deep)}}
+
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-pic img{animation:none}.btn{transition:none}}
