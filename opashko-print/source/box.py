@@ -18,7 +18,7 @@ LW = 0.35  # line width of technical lines
 SIZES = {
     'S': dict(L=300, W=200, H=110, kg='до 1 кг'),
     'M': dict(L=450, W=300, H=200, kg='до 3 кг'),
-    'L': dict(L=520, W=350, H=260, kg='до 5 кг'),
+    'L': dict(L=450, W=350, H=300, kg='до 5 кг'),
 }
 
 
