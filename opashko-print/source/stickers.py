@@ -82,22 +82,22 @@ def lid_main():
 
 def cat_door():
     """Front of the box: door template. Customer cuts along the dashed arch → cat house."""
-    w, h = 120, 160
+    w, h = 110, 140
     o = [f'<path d="{rrect(0, 0, w, h, 7)}" fill="{CREAM}"/>']
-    o.append(T('Котешка къща', fit('Котешка къща', 104, 11), w / 2, 15, 'middle', 'nunito900', INK))
-    dw, dh, dx, dy = 76, 104, (w - 76) / 2, 26
+    o.append(T('Котешка къща', fit('Котешка къща', 96, 10.5), w / 2, 14, 'middle', 'nunito900', INK))
+    dw, dh, dx, dy = 70, 86, (w - 70) / 2, 22
     o.append(f'<path d="{arch(dx, dy, dw, dh)}" fill="{BUTTER}" opacity="0.55"/>')
     o.append(dashed(arch(dx, dy, dw, dh, closed=False), 1.1))
     o.append(f'<path d="M{dx},{dy+dh} H{dx+dw}" stroke="{CORAL}" stroke-width="0.7" stroke-dasharray="0.6 1.6" stroke-linecap="round"/>')
     o.append(T('огъни тук, не режи', 3.4, w / 2, dy + dh + 5, 'middle', 'nunito700', CORAL))
-    o.append(scissors(dx - 1, dy + 60, 1.1, INK, 90))
+    o.append(scissors(dx - 1, dy + 50, 1.1, INK, 90))
     # villa sign inside the door
-    o.append(f'<path d="{rrect(w/2-26, 58, 52, 20, 4)}" fill="#FFFFFF" stroke="{CORAL}" stroke-width="0.8"/>')
-    o.append(T('вила', 6, w / 2, 66, 'middle', 'nunito900', CORAL))
-    o.append(write_line(w / 2 - 20, w / 2 + 20, 74.5, CORAL))
-    o.append(paw_art(w / 2 - 9, 100, 4.2, CORAL)); o.append(paw_art(w / 2 + 8, 112, 4.2, CORAL))
-    o.append(T('Режи по пунктира', 6, w / 2, 143, 'middle', 'nunito900', INK))
-    o.append(T('с макетно ножче · само възрастен', 4, w / 2, 151, 'middle', 'nunito700', INK))
+    o.append(f'<path d="{rrect(w/2-24, 50, 48, 19, 4)}" fill="#FFFFFF" stroke="{CORAL}" stroke-width="0.8"/>')
+    o.append(T('вила', 5.8, w / 2, 58, 'middle', 'nunito900', CORAL))
+    o.append(write_line(w / 2 - 18, w / 2 + 18, 65.5, CORAL))
+    o.append(paw_art(w / 2 - 9, 84, 4, CORAL)); o.append(paw_art(w / 2 + 8, 96, 4, CORAL))
+    o.append(T('Режи по пунктира', 5.8, w / 2, 126, 'middle', 'nunito900', INK))
+    o.append(T('с макетно ножче · само възрастен', 3.8, w / 2, 133, 'middle', 'nunito700', INK))
     return w, h, ''.join(o), rrect(0, 0, w, h, 7)
 
 
@@ -199,7 +199,7 @@ def stamp(pet):
 
 STICKERS = [
     ('01-kapak-glavna-140x90', lid_main, 'Капак: лого, печат, име, размер. 1 на кутия.'),
-    ('02-kotka-vrata-120x160', cat_door, 'Котка: отпред, шаблон за врата (M и L).'),
+    ('02-kotka-vrata-110x140', cat_door, 'Котка: отпред, шаблон за врата (M и L).'),
     ('03-kotka-prozorche-80', cat_window, 'Котка: отстрани, шаблон за кръгло прозорче.'),
     ('04-kuche-igrachki-140x80', dog_toys, 'Куче: отпред, „Играчките на ___“.'),
     ('05-kuche-drazhka-110x50', dog_handle, 'Куче: на двете тесни страни, шаблон за дръжка (2 на кутия).'),
@@ -227,7 +227,7 @@ KRAFT = '#D9B98E'; KRAFT_D = '#B8925F'
 
 def placement(pet, size='M'):
     """Top view of the lid + front view, M box, showing where things go. Preview only."""
-    L, W, H = {'S': (300, 200, 110), 'M': (450, 300, 200), 'L': (450, 350, 300)}[size]
+    L, W, H = {'S': (300, 200, 110), 'M': (450, 300, 160), 'L': (450, 350, 300)}[size]
     s = 0.55  # scale for the drawing
     pad = 20
     lidw, lidh = L * s, W * s
