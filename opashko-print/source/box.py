@@ -130,7 +130,7 @@ def lid(p, L, W, size, pet):
         cs = min(1.0, W / 300)
         p.art.append(T('тиксо тук', 7 * cs, L / 2, ty0 - 4, 'middle', 'caveat700', TEAL))
         p.art.append(T('« режи тиксото, не мен!', 9 * cs, tx1 + 8, W - 24, 'start', 'caveat700', TEAL))
-        fb = ty0 - 10
+        fb = ty0 - 24  # keep clear air between the slogan and the tape
     slogan = 'БАУ · МЯУ · УАУ!'
 
     def stack(top, bottom, max_w):
@@ -218,6 +218,17 @@ def front(p, L, H, size, pet, kg):
         p.art.append(brackets(L / 2 - tzw / 2, -2, L / 2 + tzw / 2, tzf))
 
 
+LABEL = (150, 100)  # courier label 15 x 10 cm (Econt, Speedy, BOX NOW, Sameday)
+
+
+def label_zone(L, H, size, pet):
+    """Courier label area on the back wall: (x0, y0, x1, y1) in back-panel coords."""
+    lw, lh = LABEL
+    y0 = (H - lh) / 2
+    x1 = (0.78 * L - 0.17 * (H - 40) / 2 - 8) if (pet == 'cat' and size != 'S') else L - 14
+    return x1 - lw, y0, x1, y0 + lh
+
+
 def back(p, L, H, size, pet):
     if pet == 'cat' and size != 'S':
         # flip-up tail: drawn upside-down under a crease near the top edge
@@ -235,9 +246,10 @@ def back(p, L, H, size, pet):
         cs = fit('опашката!', L - tx - 10, 0.08 * H, 'caveat700')
         p.art.append(T('изправи', cs, tx, 0.45 * H, font='caveat700'))
         p.art.append(T('опашката!', cs, tx, 0.45 * H + cs * 1.1, font='caveat700'))
-        textw = u0 - w0 / 2 - 0.07 * L - 20
-    else:
-        textw = 0.86 * L
+    lx0, ly0, lx1, ly1 = label_zone(L, H, size, pet)
+    p.art.append(brackets(lx0, ly0, lx1, ly1, k=10, sw=1.4))
+    p.art.append(T('етикет на куриера', min(6, 0.05 * H), (lx0 + lx1) / 2, (ly0 + ly1) / 2 + 2, 'middle', 'caveat700', TEAL))
+    textw = lx0 - 0.07 * L - 10
     lines = [('опашко', 'nunito900', 0.16 * H, TEAL),
              ('[сайт]  ·  [инстаграм]', 'nunito700', 0.065 * H, TEAL),
              ('Рециклирай ме — след като ' + ('котката се изнесе.' if pet == 'cat' else 'играта свърши.'), 'nunito700', 0.055 * H, TEAL)]
