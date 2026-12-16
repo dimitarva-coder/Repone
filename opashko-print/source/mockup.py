@@ -11,6 +11,7 @@ import box, logo
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'previews', 'mockups')
 SCALE = 1.55  # px per mm
+PALETTE = None  # (dark ink, accent ink) to try other colours
 
 VARIANTS = {
     'kraft': dict(title='Крафт + 2 цвята (най-евтино)', base='#C59D6E', blend='multiply', ko=None),
@@ -36,6 +37,10 @@ def face_svg(kind, size, pet, ko):
     art = ''.join(p.art)
     if ko:
         art = art.replace(logo.KO, ko)
+    if PALETTE:  # swap the two inks (dark, accent) for a colour study
+        for old, tag in ((box.TEAL, '@@D'), (box.APRICOT, '@@A')):
+            art = art.replace(old, tag).replace(old.lower(), tag)
+        art = art.replace('@@D', PALETTE[0]).replace('@@A', PALETTE[1])
     # perforations are real knife cuts: they show as fine dark dashes
     perf = ''.join(p.perf)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w*SCALE:.0f}" height="{h*SCALE:.0f}">'
