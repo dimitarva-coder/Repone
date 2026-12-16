@@ -46,3 +46,28 @@ def standalone(mode='color', ink=TEAL, bg=KO, pad=12, background=None, word=True
     vb = f'{x0-pad} {y0-pad} {x1-x0+2*pad} {y1-y0+2*pad}'
     rect = f'<rect x="{x0-pad}" y="{y0-pad}" width="{x1-x0+2*pad}" height="{y1-y0+2*pad}" fill="{background}"/>' if background else ''
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}">{rect}{group(mode, ink, bg, word)}</svg>'
+
+
+# --- stacked lockup: symbol on top, wordmark below, same visual width ---
+# visual bounds of symbol2 (strokes included) in logo units, measured in the browser
+SYM_X0, SYM_X1, SYM_Y0, SYM_Y1 = 0.5, 208.6, 2.5, 172.0
+_W100 = (3.8, 384.8, 50.3)  # wordmark at size 100: left bearing, ink width, height above baseline
+
+
+def stacked(cx, top, sym_w, mode='kraft2', ink=TEAL, bg=KO, gap=0.075):
+    """Symbol `sym_w` wide centred on cx, its top at `top`; 'опашко' under it, exactly as wide.
+    Returns (svg, height) in the caller's units (mm)."""
+    sw = SYM_X1 - SYM_X0
+    s = sym_w / sw
+    size = 100 * sw / _W100[1]
+    wx = SYM_X0 - _W100[0] * size / 100
+    base = SYM_Y1 + gap * sw + _W100[2] * size / 100
+    d, _ = tp.path('опашко', 'nunito900', size, wx, base)
+    c = palette(mode, ink, bg)
+    word_fill = ink if mode == 'mono' else TEAL
+    g = (f'<g transform="translate({cx - (SYM_X0 + sw / 2) * s:.3f} {top - SYM_Y0 * s:.3f}) scale({s:.5f})">'
+         f'{symbol2(c)}<path d="{d}" fill="{word_fill}"/></g>')
+    return g, (base - SYM_Y0) * s
+
+
+STACK_H = (SYM_Y1 + 0.075 * (SYM_X1 - SYM_X0) + _W100[2] * (100 * (SYM_X1 - SYM_X0) / _W100[1]) / 100 - SYM_Y0) / (SYM_X1 - SYM_X0)

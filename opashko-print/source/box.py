@@ -89,23 +89,40 @@ def lid(p, L, W, size, pet):
     p.cut.append(f'<path d="{geom.poly_d(outline, close=False)}"/>')
     p.art.append(T('дръпни ме!', 9 * ks, 60 - 26 * ks, vm - 50 * ks, font='caveat700', fill=TEAL))
 
-    lw = 0.6 * L
-    if pet == 'dog':
-        g, h = logo.place((L - lw) / 2, 0.40 * W - lw * logo.HALF_H, lw, 'kraft2')
+    # --- thin frame + big stacked logo (symbol over the name, same width) + spaced slogan ---
+    fr = 14; fb = v1 - 10
+    # thin double frame, left open at the front-left corner where the tail pull tab sits
+    gy = vm - 58 * ks; gx = 72
+    for off, col, sw_ in (((0, TEAL, 1.0), (4, APRICOT, 0.9)) if size != 'S' else ()):
+        x0, y0, x1, y1 = fr + off, fr + off, L - fr - off, fb - off
+        p.art.append(f'<path d="M{x0},{gy-off} L{x0},{y0} L{x1},{y0} L{x1},{y1} L{gx+off},{y1}" fill="none" '
+                     f'stroke="{col}" stroke-width="{sw_}" stroke-linejoin="round"/>')
+    slogan = 'БАУ · МЯУ · УАУ!'
+
+    def stack(top, bottom, max_w):
+        # logo + slogan fitted into the band [top, bottom]
+        band = bottom - top
+        sw = min(max_w, band / (logo.STACK_H + 0.2))
+        h = sw * logo.STACK_H
+        y0 = top + (band - h - 0.2 * sw) / 2
+        g, h = logo.stacked(L / 2, y0, sw)
         p.art.append(g)
-        p.art.append(T('Бау. Мяу. Уау!', fit('Бау. Мяу. Уау!', 0.4 * L, 0.05 * L), L / 2, 0.40 * W + lw * logo.HALF_H + 0.07 * L, 'middle'))
+        ss = sw * 0.075
+        p.art.append(T(slogan, fit(slogan, 0.82 * sw, ss), L / 2, y0 + h + 0.17 * sw, 'middle', 'nunito900', TEAL, tracking=180))
+        return y0, sw
+
+    if pet == 'dog':
+        stack(fr + 16, fb - 10, 0.36 * L)
         s = max(0.045 * L, 16)
         for (cu, cv) in [(0.13, 0.26), (0.87, 0.26), (0.13, 0.62), (0.87, 0.62)]:
             p.art.append(paw_art(cu * L, cv * W, s, APRICOT))
             p.perf += [f'<path d="{d}"/>' for d in geom.paw_d(cu * L, cv * W, s)]
     else:
-        cy = 0.5 * W if size == 'S' else 0.56 * W
-        g, h = logo.place((L - lw) / 2, cy - lw * logo.HALF_H, lw, 'kraft2')
-        p.art.append(g)
         # pop-up ears near the back edge: perforated sides, creased base; tip points to the back so the
         # printed face looks forward once the ear stands up
         eb, eh = 0.16 * L, 0.13 * L; base_v = 15 + eh + 5
-        for cu in (L / 2 - 0.18 * L, L / 2 + 0.18 * L):
+        ex = 0.18 * L if size == 'S' else 0.28 * L
+        for cu in (L / 2 - ex, L / 2 + ex):
             a = (cu - eb / 2, base_v); b = (cu + eb / 2, base_v); tip = (cu, base_v - eh)
             inner = [(cu - eb * 0.28, base_v - 4), (cu, base_v - eh * 0.68), (cu + eb * 0.28, base_v - 4)]
             p.art.append(f'<path d="{geom.poly_d([a, tip, b])}" fill="none" stroke="{TEAL}" stroke-width="2.2" stroke-linejoin="round"/>')
@@ -113,12 +130,15 @@ def lid(p, L, W, size, pet):
             p.perf.append(f'<path d="{geom.poly_d([a, tip, b], close=False)}"/>')
             p.crease.append(line(a[0], a[1], b[0], b[1]))
         if size == 'S':  # paw-in-the-hole game holes
+            cy = 0.5 * W
             r = 16
             for cu, cv in [(0.12 * L, cy), (0.88 * L, cy), (L / 2, 0.2 * W)]:
                 p.art.append(f'<circle cx="{cu}" cy="{cv}" r="{r+4}" fill="none" stroke="{APRICOT}" stroke-width="3"/>')
                 p.perf.append(f'<path d="{geom.ellipse_d(cu, cv, r, r)}"/>')
+            stack(0.2 * W + r + 10, fb - 6, 0.5 * L)
         else:
-            p.art.append(T('Бау. Мяу. Уау!', fit('Бау. Мяу. Уау!', 0.4 * L, 0.05 * L), L / 2, cy + lw * logo.HALF_H + 0.07 * L, 'middle'))
+            # ears sit wide apart, the logo uses the full depth between them
+            stack(fr + 16, fb - 10, 0.36 * L)
 
 
 def front(p, L, H, size, pet, kg):
