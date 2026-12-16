@@ -18,10 +18,13 @@ CLOSURE = 'tear'  # 'tear' = tear strip with the tail pull tab; 'tape' = closed 
 TAPE_W = 48  # branded tape width, mm
 
 
+TAPE_WRAP = 50  # tape runs the full front edge and wraps ~5 cm onto each side wall
+
+
 def tape_zone(size):
-    """Where the tape goes: zone width, depth on the lid, length down the front wall (mm)."""
-    H = SIZES[size]['H']
-    return TAPE_W + 12, 55, min(45, 0.33 * H)
+    """Tape along the whole front edge, centred on the lid/front seam:
+    (band on the lid, band down the front wall) in mm, plus a little clearance."""
+    return TAPE_W / 2 + 4, TAPE_W / 2 + 4
 
 
 def brackets(x0, y0, x1, y1, k=7, col=None, sw=1.2):
@@ -118,19 +121,14 @@ def lid(p, L, W, size, pet):
             p.art.append(f'<path d="M{x0},{gy-off} L{x0},{y0} L{x1},{y0} L{x1},{y1} L{gx+off},{y1}" fill="none" '
                          f'stroke="{col}" stroke-width="{sw_}" stroke-linejoin="round"/>')
     else:
-        # closed with one strip of branded tape over the front edge: keep the tape zone clear and mark it
-        tzw, tzl, _ = tape_zone(size)
-        tx0, tx1, ty0 = L / 2 - tzw / 2, L / 2 + tzw / 2, W - tzl
-        fb = W - fr
+        # closed with one long strip of branded tape along the whole front edge (+ wrap onto the sides):
+        # the lid keeps a clear band at the front, the logo stays free
+        tl, _ = tape_zone(size)
+        fb = W - tl - 6
         for off, col, sw_ in (((0, TEAL, 1.0), (4, APRICOT, 0.9)) if size != 'S' else ()):
             x0, y0, x1, y1 = fr + off, fr + off, L - fr - off, fb - off
-            p.art.append(f'<path d="M{tx0-6+off},{y1} L{x0},{y1} L{x0},{y0} L{x1},{y0} L{x1},{y1} L{tx1+6-off},{y1}" '
-                         f'fill="none" stroke="{col}" stroke-width="{sw_}" stroke-linejoin="round"/>')
-        p.art.append(brackets(tx0, ty0, tx1, W + 2))
-        cs = min(1.0, W / 300)
-        p.art.append(T('тиксо тук', 7 * cs, L / 2, ty0 - 4, 'middle', 'caveat700', TEAL))
-        p.art.append(T('« режи тиксото, не мен!', 9 * cs, tx1 + 8, W - 24, 'start', 'caveat700', TEAL))
-        fb = ty0 - 24  # keep clear air between the slogan and the tape
+            p.art.append(f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" rx="{6-off/2}" fill="none" stroke="{col}" stroke-width="{sw_}"/>')
+        fb = fb - 6
     slogan = 'БАУ · МЯУ · УАУ!'
 
     def stack(top, bottom, max_w):
@@ -179,7 +177,7 @@ def front(p, L, H, size, pet, kg):
     big = 'Бау. Мяу. Уау!'
     if pet == 'cat' and size != 'S':
         dw = min(0.36 * L, 170); sill = H - 10
-        dh = min(H - 40, dw * 1.15, sill - tape_zone(size)[2] - 16 if CLOSURE == 'tape' else 1e9)
+        dh = min(H - 40, dw * 1.15, sill - tape_zone(size)[1] - 16 if CLOSURE == 'tape' else 1e9)
         cx = L / 2; top = sill - dh; r = dw / 2
         arch = f'M{cx-r:.1f},{sill} L{cx-r:.1f},{top+r:.1f} A{r:.1f},{r:.1f} 0 0 1 {cx+r:.1f},{top+r:.1f} L{cx+r:.1f},{sill} Z'
         p.perf.append(f'<path d="{arch}"/>')
@@ -199,7 +197,8 @@ def front(p, L, H, size, pet, kg):
         for i, (u, vv) in enumerate([(0.92, 0.85), (0.86, 0.72), (0.8, 0.86), (0.74, 0.73)]):
             p.art.append(paw_art(u * L, vv * H, s, TEAL))
         fs = fit(big, (L / 2 - r - 30), 0.075 * H)
-        p.art.append(T(big, fs, L - 18, 0.25 * H, 'end'))
+        by = (tape_zone(size)[1] + 6 + fs) if CLOSURE == 'tape' else 0.25 * H
+        p.art.append(T(big, fs, L - 18, by, 'end'))
     else:
         fs = fit(big, 0.72 * L, 0.24 * H)
         x0 = L / 2 - TW(big, fs) / 2
@@ -209,13 +208,14 @@ def front(p, L, H, size, pet, kg):
         fs2 = fit(sub, 0.6 * L, 0.075 * H, 'nunito700')
         p.art.append(T(sub, fs2, L / 2, 0.5 * H + fs * 0.25 + fs2 * 1.5, 'middle', font='nunito700'))
         s = 0.045 * H
+        pv = 0.88 * H if CLOSURE == 'tape' else 0.15 * H  # the tape covers the top band
         for k in range(5):
-            if CLOSURE == 'tape' and k == 2:
-                continue  # the tape covers the middle
-            p.art.append(paw_art(L * (0.1 + 0.2 * k), 0.15 * H, s, APRICOT if k % 2 else TEAL))
+            p.art.append(paw_art(L * (0.1 + 0.2 * k), pv, s, APRICOT if k % 2 else TEAL))
     if CLOSURE == 'tape':
-        tzw, _, tzf = tape_zone(size)
-        p.art.append(brackets(L / 2 - tzw / 2, -2, L / 2 + tzw / 2, tzf))
+        tf = tape_zone(size)[1]
+        cs = min(1.0, H / 160)
+        ny = tf + 10 * cs if pet != 'cat' or size == 'S' else tf + 6 + 0.075 * H + 12 * cs
+        p.art.append(T('режи тиксото, не мен!', 8 * cs, L - 18, ny, 'end', 'caveat700', TEAL))
 
 
 LABEL = (150, 100)  # courier label 15 x 10 cm (Econt, Speedy, BOX NOW, Sameday)

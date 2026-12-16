@@ -67,19 +67,23 @@ def box_html(size, pet, var):
     faces = {k: data_uri(face_svg(k, size, pet, v['ko'])) for k in ('lid', 'front', 'side')}
     tex = data_uri(NOISE)
     inner = '#B98F60'
-    tape_top = tape_front = ''
+    tape_top = tape_front = tape_side = ''
     if box.CLOSURE == 'tape':
         import re, tape
         inner = re.sub(r'^<svg[^>]*>|</svg>$', '', tape.svg(2, background='#FFD166').strip())
         tv = data_uri(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 600" preserveAspectRatio="xMidYMin slice">'
                       f'<g transform="translate(48 0) rotate(90)">{inner}</g></svg>')
-        tzw, tzl, tzf = box.tape_zone(size)
-        st = (f'position:absolute;left:{(S["L"]/2-24)*SCALE:.1f}px;width:{48*SCALE:.1f}px;'
-              f'background:url({tv}) top/100% auto;box-shadow:0 0 1.5px rgba(0,0,0,.35);'
-              f'background-blend-mode:normal;opacity:.96')
-        gloss = '<div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.0) 30%,rgba(255,255,255,.28) 50%,rgba(255,255,255,0) 70%)"></div>'
-        tape_top = f'<div style="{st};top:{(S["W"]-tzl+6)*SCALE:.1f}px;height:{(tzl-6)*SCALE+1:.1f}px">{gloss}</div>'
-        tape_front = f'<div style="{st};top:0;height:{(tzf-4)*SCALE:.1f}px;background-position:0 {-(tzl-6)*SCALE:.1f}px">{gloss}</div>'
+        half = box.TAPE_W / 2 * SCALE
+        th = data_uri(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 48" preserveAspectRatio="xMinYMid slice">{inner}</svg>')
+        gloss = '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%,rgba(0,0,0,.05))"></div>'
+        st = (f'position:absolute;background:url({th}) 0 0/auto {2*half:.1f}px repeat-x;'
+              f'box-shadow:0 0 1.5px rgba(0,0,0,.35);opacity:.97')
+        # top half of the tape on the lid's front band, bottom half on the front wall, wrap onto the right side
+        tape_top = f'<div style="{st};left:0;right:0;bottom:0;height:{half:.1f}px">{gloss}</div>'
+        tape_front = f'<div style="{st};left:0;right:0;top:0;height:{half:.1f}px;background-position:0 {-half:.1f}px">{gloss}</div>'
+        wrap = box.TAPE_WRAP * SCALE
+        tape_side = (f'<div style="{st};left:0;width:{wrap:.1f}px;top:{-half:.1f}px;height:{2*half:.1f}px;'
+                     f'clip-path:inset({half:.1f}px 0 0 0)">{gloss}</div>')
 
     def face(cls, w, h, transform, img, shade, extra=''):
         art = f'<img src="{img}" style="mix-blend-mode:{v["blend"]}">' if img else ''
@@ -93,7 +97,7 @@ def box_html(size, pet, var):
         face('front', L, H, f'translateZ({W/2:.1f}px)', faces['front'],
              'linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.16))', tape_front),
         face('right', W, H, f'rotateY(90deg) translateZ({L/2:.1f}px)', faces['side'],
-             'linear-gradient(90deg, rgba(0,0,0,.26), rgba(0,0,0,.34))'),
+             'linear-gradient(90deg, rgba(0,0,0,.26), rgba(0,0,0,.34))', tape_side),
         face('left', W, H, f'rotateY(-90deg) translateZ({L/2:.1f}px)', None, 'rgba(0,0,0,.4)'),
         face('back', L, H, f'rotateY(180deg) translateZ({W/2:.1f}px)', None, 'rgba(0,0,0,.4)'),
         face('bottom', L, W, f'rotateX(-90deg) translateZ({H/2:.1f}px)', None, 'rgba(0,0,0,.5)'),
@@ -175,7 +179,7 @@ def main():
         html, title = box_html('M', pet, 'white')
         name = f'mockup-M-{pet}-tikso'
         f = os.path.join(OUT, name + '.html')
-        open(f, 'w').write(page([(html, 'Вариант с тиксо', 'Без лента за разкъсване: затваря се с едно парче брандирано тиксо отпред.', 'white')], 1400, 1000))
+        open(f, 'w').write(page([(html, 'Вариант с тиксо', 'Брандирано тиксо по целия преден ръб, загънато ~5 см отстрани. Логото остава свободно.', 'white')], 1400, 1000))
         jobs.append(dict(html=os.path.abspath(f), png=os.path.abspath(os.path.join(OUT, name + '.png')), w=1400, h=1000))
     box.CLOSURE = 'tear'
     json.dump(jobs, open(os.path.join(OUT, 'jobs.json'), 'w'), indent=1)
