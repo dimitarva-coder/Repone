@@ -41,6 +41,21 @@ for size in ('S', 'M', 'L'):
         open(pp + '.svg', 'w').write(pv)
         jobs.append((pp + '.svg', None, pp + '.png', w, h))
 
+# variant closed with branded tape (no tear strip)
+box.CLOSURE = 'tape'
+for size in ('S', 'M', 'L'):
+    for pet in ('dog', 'cat'):
+        name = f'opashko-box-{size}-{pet}-{box.SIZES[size]["L"]}x{box.SIZES[size]["W"]}x{box.SIZES[size]["H"]}-tikso'
+        svg, (w, h) = box.build(size, pet)
+        p = os.path.join(OUT, '03-kutii-boxes', name)
+        open(p + '.svg', 'w').write(svg)
+        jobs.append((p + '.svg', p + '.pdf', None, w, h))
+        pv, _ = box.kraft_preview(size, pet)
+        pp = os.path.join(OUT, 'previews', name + '-preview')
+        open(pp + '.svg', 'w').write(pv)
+        jobs.append((pp + '.svg', None, pp + '.png', w, h))
+box.CLOSURE = 'tear'
+
 import json
 json.dump(jobs, open('/tmp/claude-0/-home-user-Repone/13b07cc7-08b3-5f9a-a40b-488bceaf092a/scratchpad/jobs.json', 'w'))
 print(len(jobs), 'files')

@@ -14,6 +14,22 @@ TEAL = '#1D5C63'; APRICOT = '#F4895F'
 KRAFT = '#E2C39A'
 CUT = '#E4002B'; CREASE = '#0077C8'; PERF = '#00A651'; INFO = '#555555'
 LW = 0.35  # line width of technical lines
+CLOSURE = 'tear'  # 'tear' = tear strip with the tail pull tab; 'tape' = closed with one strip of branded tape at the front
+TAPE_W = 48  # branded tape width, mm
+
+
+def tape_zone(size):
+    """Where the tape goes: zone width, depth on the lid, length down the front wall (mm)."""
+    H = SIZES[size]['H']
+    return TAPE_W + 12, 55, min(45, 0.33 * H)
+
+
+def brackets(x0, y0, x1, y1, k=7, col=None, sw=1.2):
+    col = col or TEAL
+    d = (f'M{x0},{y0+k} L{x0},{y0} L{x0+k},{y0} M{x1-k},{y0} L{x1},{y0} L{x1},{y0+k} '
+         f'M{x1},{y1-k} L{x1},{y1} L{x1-k},{y1} M{x0+k},{y1} L{x0},{y1} L{x0},{y1-k}')
+    return f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linecap="round"/>'
+
 
 SIZES = {
     'S': dict(L=300, W=200, H=110, kg='до 1 кг'),
@@ -71,32 +87,50 @@ def small_tail(x, y, h, fill=TEAL):
 # ----------------------------------------------------------------------------------------------
 
 def lid(p, L, W, size, pet):
-    # --- tear strip with the tail-shaped pull tab (opens the box) ---
-    v1, v2 = W - 40, W - 20; vm = (v1 + v2) / 2
-    p.art.append(f'<rect x="56" y="{v1}" width="{L-56+3}" height="{v2-v1}" fill="{APRICOT}"/>')
-    msg = 'дръпни опашката  »  дръпни опашката  »'
-    fs = fit(msg, L - 90, 10.5, 'nunito900')
-    p.art.append(T(msg, fs, 70, vm + fs * 0.36, font='nunito900', fill=TEAL))
-    p.perf += [line(56, v1, L, v1), line(56, v2, L, v2)]
-    ks = min(1.0, W / 300)
-    pts = geom.sample(geom.parse_cubic(
-        f'M60,{vm} C{60-18*ks},{vm} {60-34*ks},{vm-2*ks} {60-41*ks},{vm-20*ks} '
-        f'C{60-46*ks},{vm-33*ks} {60-39*ks},{vm-46*ks} {60-29*ks},{vm-44*ks}'), 18)
-    outline = geom.tail_outline(pts, 19, 11 * ks + 2, cap_end=True)
-    fillpart = geom.tail_outline(pts[:int(len(pts)*0.72)], 19, 13.5 * ks + 2, cap_end=False)
-    p.art.append(f'<path d="{geom.poly_d(fillpart)}" fill="{APRICOT}"/>')
-    p.art.append(f'<path d="{geom.poly_d(outline, close=False)}" fill="none" stroke="{TEAL}" stroke-width="1.6" stroke-linejoin="round"/>')
-    p.cut.append(f'<path d="{geom.poly_d(outline, close=False)}"/>')
-    p.art.append(T('дръпни ме!', 9 * ks, 60 - 26 * ks, vm - 50 * ks, font='caveat700', fill=TEAL))
+    v1, v2 = W - 40, W - 20; vm = (v1 + v2) / 2; ks = min(1.0, W / 300)
+    if CLOSURE == 'tear':
+        # --- tear strip with the tail-shaped pull tab (opens the box) ---
+        v1, v2 = W - 40, W - 20; vm = (v1 + v2) / 2
+        p.art.append(f'<rect x="56" y="{v1}" width="{L-56+3}" height="{v2-v1}" fill="{APRICOT}"/>')
+        msg = 'дръпни опашката  »  дръпни опашката  »'
+        fs = fit(msg, L - 90, 10.5, 'nunito900')
+        p.art.append(T(msg, fs, 70, vm + fs * 0.36, font='nunito900', fill=TEAL))
+        p.perf += [line(56, v1, L, v1), line(56, v2, L, v2)]
+        ks = min(1.0, W / 300)
+        pts = geom.sample(geom.parse_cubic(
+            f'M60,{vm} C{60-18*ks},{vm} {60-34*ks},{vm-2*ks} {60-41*ks},{vm-20*ks} '
+            f'C{60-46*ks},{vm-33*ks} {60-39*ks},{vm-46*ks} {60-29*ks},{vm-44*ks}'), 18)
+        outline = geom.tail_outline(pts, 19, 11 * ks + 2, cap_end=True)
+        fillpart = geom.tail_outline(pts[:int(len(pts)*0.72)], 19, 13.5 * ks + 2, cap_end=False)
+        p.art.append(f'<path d="{geom.poly_d(fillpart)}" fill="{APRICOT}"/>')
+        p.art.append(f'<path d="{geom.poly_d(outline, close=False)}" fill="none" stroke="{TEAL}" stroke-width="1.6" stroke-linejoin="round"/>')
+        p.cut.append(f'<path d="{geom.poly_d(outline, close=False)}"/>')
+        p.art.append(T('дръпни ме!', 9 * ks, 60 - 26 * ks, vm - 50 * ks, font='caveat700', fill=TEAL))
 
     # --- thin frame + big stacked logo (symbol over the name, same width) + spaced slogan ---
-    fr = 14; fb = v1 - 10
-    # thin double frame, left open at the front-left corner where the tail pull tab sits
-    gy = vm - 58 * ks; gx = 72
-    for off, col, sw_ in (((0, TEAL, 1.0), (4, APRICOT, 0.9)) if size != 'S' else ()):
-        x0, y0, x1, y1 = fr + off, fr + off, L - fr - off, fb - off
-        p.art.append(f'<path d="M{x0},{gy-off} L{x0},{y0} L{x1},{y0} L{x1},{y1} L{gx+off},{y1}" fill="none" '
-                     f'stroke="{col}" stroke-width="{sw_}" stroke-linejoin="round"/>')
+    fr = 14
+    if CLOSURE == 'tear':
+        fb = v1 - 10
+        # thin double frame, left open at the front-left corner where the tail pull tab sits
+        gy = vm - 58 * ks; gx = 72
+        for off, col, sw_ in (((0, TEAL, 1.0), (4, APRICOT, 0.9)) if size != 'S' else ()):
+            x0, y0, x1, y1 = fr + off, fr + off, L - fr - off, fb - off
+            p.art.append(f'<path d="M{x0},{gy-off} L{x0},{y0} L{x1},{y0} L{x1},{y1} L{gx+off},{y1}" fill="none" '
+                         f'stroke="{col}" stroke-width="{sw_}" stroke-linejoin="round"/>')
+    else:
+        # closed with one strip of branded tape over the front edge: keep the tape zone clear and mark it
+        tzw, tzl, _ = tape_zone(size)
+        tx0, tx1, ty0 = L / 2 - tzw / 2, L / 2 + tzw / 2, W - tzl
+        fb = W - fr
+        for off, col, sw_ in (((0, TEAL, 1.0), (4, APRICOT, 0.9)) if size != 'S' else ()):
+            x0, y0, x1, y1 = fr + off, fr + off, L - fr - off, fb - off
+            p.art.append(f'<path d="M{tx0-6+off},{y1} L{x0},{y1} L{x0},{y0} L{x1},{y0} L{x1},{y1} L{tx1+6-off},{y1}" '
+                         f'fill="none" stroke="{col}" stroke-width="{sw_}" stroke-linejoin="round"/>')
+        p.art.append(brackets(tx0, ty0, tx1, W + 2))
+        cs = min(1.0, W / 300)
+        p.art.append(T('тиксо тук', 7 * cs, L / 2, ty0 - 4, 'middle', 'caveat700', TEAL))
+        p.art.append(T('« режи тиксото, не мен!', 9 * cs, tx1 + 8, W - 24, 'start', 'caveat700', TEAL))
+        fb = ty0 - 10
     slogan = 'БАУ · МЯУ · УАУ!'
 
     def stack(top, bottom, max_w):
@@ -144,7 +178,8 @@ def lid(p, L, W, size, pet):
 def front(p, L, H, size, pet, kg):
     big = 'Бау. Мяу. Уау!'
     if pet == 'cat' and size != 'S':
-        dw = min(0.36 * L, 170); dh = min(H - 40, dw * 1.15); sill = H - 10
+        dw = min(0.36 * L, 170); sill = H - 10
+        dh = min(H - 40, dw * 1.15, sill - tape_zone(size)[2] - 16 if CLOSURE == 'tape' else 1e9)
         cx = L / 2; top = sill - dh; r = dw / 2
         arch = f'M{cx-r:.1f},{sill} L{cx-r:.1f},{top+r:.1f} A{r:.1f},{r:.1f} 0 0 1 {cx+r:.1f},{top+r:.1f} L{cx+r:.1f},{sill} Z'
         p.perf.append(f'<path d="{arch}"/>')
@@ -175,7 +210,12 @@ def front(p, L, H, size, pet, kg):
         p.art.append(T(sub, fs2, L / 2, 0.5 * H + fs * 0.25 + fs2 * 1.5, 'middle', font='nunito700'))
         s = 0.045 * H
         for k in range(5):
+            if CLOSURE == 'tape' and k == 2:
+                continue  # the tape covers the middle
             p.art.append(paw_art(L * (0.1 + 0.2 * k), 0.15 * H, s, APRICOT if k % 2 else TEAL))
+    if CLOSURE == 'tape':
+        tzw, _, tzf = tape_zone(size)
+        p.art.append(brackets(L / 2 - tzw / 2, -2, L / 2 + tzw / 2, tzf))
 
 
 def back(p, L, H, size, pet):
@@ -330,6 +370,8 @@ def build(size, pet):
     vb_w = x_max - x_min; vb_h = y_max - y_min + info_h
 
     name = f'Опашко · кутия {size} ({kg}) · {"куче" if pet == "dog" else "котка"}'
+    if CLOSURE == 'tape':
+        name += ' · затваряне с тиксо'
     info = [T(name, 14, x_min + 10, y_max + 22, fill='#222'),
             T(f'Вътрешни размери: {L} × {W} × {H} мм  ·  велпапе крафт, E или B вълна  ·  печат флексо 2 цвята',
               6.5, x_min + 10, y_max + 36, font='nunito700', fill='#333'),
